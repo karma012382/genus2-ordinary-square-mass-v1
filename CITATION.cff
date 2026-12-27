@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this version if you use the manuscript, data or verification code."
+type: software
+title: "Principally polarized abelian surfaces and genus-2 curves in ordinary square isogeny classes: an explicit mass formula for every conductor"
+authors:
+  - family-names: Kim
+    given-names: Kangsu
+    affiliation: KΛRMA Research
+    orcid: "https://orcid.org/0009-0003-3133-8151"
+    email: KARMA082@proton.me
+version: "1.0.3"
+date-released: 2026-12-27
+license: MIT
+repository-code: "https://github.com/karma012382/genus2-ordinary-square-mass-v1"
+abstract: >-
+  Closed formulas, for every conductor f, for the weighted numbers of principally polarized abelian surfaces (T) and of smooth genus-2 curves (J) over F_q, q = p^a, with Weil polynomial (X² − tX + q)², where p ∤ t and t² < 4q. With D = t² − 4q = D₀f², H₀ = 2h(D₀)/w(D₀) and the multiplicative functions s₁, s₃ of the manuscript, T = (H₀/48)(|D| s₁(f) − s₃(f)) and J = T − H₀² s₁(f)²/8. The proof sums the local masses of self-dual rank-two lattices over the non-maximal orders, including ramification at 2. For f = 1 both formulas follow from earlier lattice mass formulas.

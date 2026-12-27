@@ -38,8 +38,10 @@ import sys
 
 PKG_DIR = os.path.split(os.path.realpath(__file__))[0]
 FILES = (
+    "CITATION.cff",
     "LICENSE",
     "MANUSCRIPT.md",
+    "MANUSCRIPT.pdf",
     "MANUSCRIPT.tex",
     "README.md",
     "SUMMARY_KO.md",
@@ -889,6 +891,10 @@ def check_meta(T, cfg):
             if len(parts) != 2 or len(parts[0]) != 64:
                 T.ok("meta-sums-format", False, line)
                 continue
+            # Git metadata is outside the mathematical verifier. The release
+            # manifest also covers .gitattributes for external checksum tools.
+            if parts[1] == ".gitattributes":
+                continue
             listed.append((parts[1], parts[0]))
     names = [nm for nm, _ in listed]
     T.ok("meta-sums-files", tuple(names) == FILES, "listed set or order differs")
@@ -896,6 +902,8 @@ def check_meta(T, cfg):
         raw = files.get(nm)
         T.ok("meta-sha256", raw is not None and hashlib.sha256(raw).hexdigest() == hx, nm)
     for nm in FILES:
+        if nm == "MANUSCRIPT.pdf":  # Binary, covered by SHA-256 above.
+            continue
         raw = files.get(nm)
         T.ok("meta-lf-only", raw is not None and b"\r" not in raw, nm)
 

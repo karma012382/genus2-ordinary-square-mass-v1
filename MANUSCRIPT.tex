@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
+
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
 \usepackage[margin=2.6cm]{geometry}
@@ -8,17 +8,20 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.55em}
 \renewcommand{\arraystretch}{1.15}
+\setlength{\emergencystretch}{3em}
+\clubpenalty=10000
+\widowpenalty=10000
 
 \title{Principally polarized abelian surfaces and genus-2 curves in ordinary square isogeny classes: an explicit mass formula for every conductor}
-\author{K$\Lambda$RMA Research}
-\date{Release v1.0.2, 2026-12-27. Licence: MIT.}
+\author{Kangsu Kim \\ K$\Lambda$RMA Research \\ \small ORCID 0009-0003-3133-8151 \quad \texttt{KARMA082@proton.me}}
+\date{Release v1.0.3, 2026-12-27. Licence: MIT.}
 \begin{document}
 \maketitle
 \section*{Abstract}
 Let $q=p^a$ and let $t$ be an integer with $p\nmid t$ and $t^2<4q$. Write $t^2-4q=D_0f^2$ with $D_0$ a fundamental discriminant. We compute the weighted number $T$ of principally polarized abelian surfaces over $\mathbf F_q$ with Weil polynomial $(X^2-tX+q)^2$, and the weighted number $J$ of smooth genus-2 curves over $\mathbf F_q$ whose Jacobian has this Weil polynomial. For every conductor $f$,
 
 \[T=\frac{H_0}{48}\bigl(|D|\,s_1(f)-s_3(f)\bigr),\qquad J=T-\frac{H_0^2\,s_1(f)^2}{8},\]
-where $D=t^2-4q$, $H_0=2h(D_0)/w(D_0)$, and $s_r$ is an explicit multiplicative function. For $f=1$ the value of $T$ follows from known mass formulas for unimodular hermitian lattices over the maximal order (Section 10). The new part is the treatment of non-maximal orders: the local masses of self-dual lattices over $\mathbf Z_\ell+\ell^k\mathcal O_\ell$ for every $k$ and every splitting type, including the dyadic ramified case, and a uniform evaluation of the signed sum over local hermitian spaces. An exact-integer verification script accompanies the text; it includes a direct count of all genus-1 and genus-2 curves over $\mathbf F_3$, $\mathbf F_5$ and $\mathbf F_7$.
+where $D=t^2-4q$, $H_0=2h(D_0)/w(D_0)$, and $s_r$ is an explicit multiplicative function. We evaluate the local masses of self-dual rank-two lattices over the non-maximal orders $\mathbf Z_\ell+\ell^k\mathcal O_\ell$ for $k\ge1$, including ramification at 2. Summing over the admissible hermitian planes gives the global formula. For $f=1$ both masses follow from earlier lattice mass formulas and the elliptic product calculation. An exact-integer script counts curves over $\mathbf F_3$, $\mathbf F_5$ and $\mathbf F_7$ and reconstructs the surface mass.
 
 \section*{1. Introduction}
 \subsection*{1.1 Statement}
@@ -38,13 +41,13 @@ so that $s_r(1)=1$ and the empty sum is $0$.
 \textbf{Theorem 1.2.} For every $q$, $t$ as above,
 
 \[T=\frac{H_0}{48}\bigl(|D|\,s_1(f)-s_3(f)\bigr),\qquad J=T-\frac{H_0^2\,s_1(f)^2}{8}.\]
-\textbf{Corollary 1.3 (maximal order).} If $f=1$, then $T=H_0(|D_0|-1)/48$ and $J=H_0(|D_0|-1-6H_0)/48$.
+\textbf{Corollary 1.3 (maximal scalar order).} If $f=1$, so $R_f=\mathcal O_K$, then $T=H_0(|D_0|-1)/48$ and $J=H_0(|D_0|-1-6H_0)/48$.
 
-\textbf{Proposition 1.4 (elliptic mass).} The weighted number of elliptic curves over $\mathbf F_q$ with trace $t$ is $\sum_{g\mid f}h(R_g)/|R_g^\times|=H_0\,s_1(f)/2$, where $R_g=\mathbf Z+g\mathcal O$.
+\textbf{Proposition 1.4 (elliptic mass).} The weighted number $M_E$ of elliptic curves over $\mathbf F_q$ with trace $t$ is $\sum_{g\mid f}h(R_g)/|R_g^\times|=H_0\,s_1(f)/2$, where $R_g=\mathbf Z+g\mathcal O$.
 
-Proposition 1.4 is classical; it is reproved in Section 8 because the term $H_0^2s_1(f)^2/8$ in Theorem 1.2 is half of its square.
+Proposition 1.4 is classical. For $D_0\notin\{-3,-4\}$ see also the proof of [How22, Theorem 6.1]. Section 8 treats all unit groups and shows that the decomposable mass is half the square of the elliptic mass $M_E$. Thus the known maximal-order inputs for $T$ in Section 10.1 also give Corollary 1.3 for $J$ by Torelli.
 
-\textbf{Example 1.5.} For $(q,t)=(7,1)$ one has $D=-27$, $D_0=-3$, $f=3$, $H_0=1/3$, $s_1(3)=4$, $s_3(3)=28$, hence $T=5/9$ and $J=1/3$. A direct count of all genus-2 curves over $\mathbf F_7$ gives the same value (Section 9). Further values are in Appendix B.
+\textbf{Example 1.5.} For $(q,t)=(7,1)$ one has $D=-27$, $D_0=-3$, $f=3$, $H_0=1/3$, $s_1(3)=4$, $s_3(3)=28$, hence $T=5/9$ and $J=1/3$. A direct count of all genus-2 curves over $\mathbf F_7$ gives the same value of $J$ (Section 9). Further values are in Appendix B.
 
 \subsection*{1.2 What is proved here and what is quoted}
 The local computations (Sections 3 to 6) and the global assembly (Sections 7 and 8) are proved in this text. The following results are quoted.
@@ -54,18 +57,29 @@ The local computations (Sections 3 to 6) and the global assembly (Sections 7 and
 \item (Q2) The classification of non-degenerate hermitian spaces over local fields by dimension and determinant [Jac62], and Landherr's theorem: a hermitian space over a number field is determined by its localizations, and local data come from a global space exactly when the product formula for the norm residue symbols of the determinant holds [Lan35]; see also [Gro21, Theorem 3.1] for the statement in the form used here.
 \item (Q3) The Tamagawa number $\tau(U(V))=2$ of the unitary group of a hermitian space over an imaginary quadratic field, with the Tamagawa measure normalized by the convergence factors $L_\ell=(1-\chi(\ell)\ell^{-1})^{-1}$ and the global factor $L(1,\chi)^{-1}$ [GY00, (10.9)], [KR14, Section 8, (8.1)].
 \item (Q4) Dirichlet's class number formula $L(1,\chi)=\pi H_0/\sqrt{|D_0|}$ and $\zeta(2)=\pi^2/6$.
-\item (Q5) The classification of principally polarized abelian surfaces over a field as Jacobians of smooth genus-2 curves, products of two elliptic curves with the product polarization, or restrictions of scalars from a quadratic extension, together with the Torelli theorem for genus-2 curves with descent of automorphisms [How95, Section 13].
+\item (Q5) The classification of principally polarized abelian surfaces over a field as Jacobians of smooth genus-2 curves, products of two elliptic curves with the product polarization, or restrictions of scalars from a quadratic extension, together with the Torelli theorem for genus-2 curves with descent of automorphisms [How95, Section 13]. See also [AH17, Section 11.2] and its reference to González, Guàrdia and Rotger [GGR05, Theorem 3.1] for the three cases.
 \item (Q6) The class number formula for imaginary quadratic orders [Cox89, Theorem 7.24], used in Section 8 only in the form of a short derivation that we include.
 \end{itemize}
 Section 9 tests the closed formulas at fixed parameters by exact integer computation.
 
 \subsection*{1.3 Relation to prior work}
-The correspondence between principally polarized varieties in the isogeny class of $E^g$ and unimodular hermitian lattices over the orders containing $\mathbf Z[\pi]$ is due to Kirschmer, Narbonne, Ritzenthaler and Robert [KNRR22], who also give the dyadic unit norm groups used in Lemma 4.3 and an algorithm that reaches non-maximal orders through sublattices of lattices over the maximal order. Genus masses for unimodular lattices over the maximal order, including the dyadic genera and their parity, are in Jürgens and Zimmermann [JZ], who rely on the local densities of Gan and Yu [GY00]; the dyadic ramified densities are due to Cho [Cho16, Cho18]. Combining these with the dictionary gives Corollary 1.3 for $T$. Narbonne's thesis [Nar22, Section 1.2] contains explicit masses for $D=-15$ and for $D=-56$ that agree with Corollary 1.3. The structure of the subtraction that produces $J$ from $T$ is the same as in the supersingular formula of Ibukiyama, Katsura and Oort [IKO86]. Achter and Howe [AH17] treat the ``ordinary split isotypic'' surfaces, which are exactly the surfaces counted by $T$, and give upper bounds for the corresponding counts. Section 10 gives the precise references and relates Section 4 to three preprints of 2026.
+The correspondence between principally polarized varieties in the isogeny class of $E^g$ and unimodular hermitian lattices over the orders containing $\mathbf Z[\pi]$ is due to Kirschmer, Narbonne, Ritzenthaler and Robert [KNRR22], who also give the dyadic unit norm groups used in Lemma 4.3 and an algorithm that reaches non-maximal orders through sublattices of lattices over the maximal order. Genus masses for unimodular lattices over the maximal order, including the dyadic genera and their parity, are in Jürgens and Zimmermann [JZ], who rely on the local densities of Gan and Yu [GY00]; the dyadic ramified densities are due to Cho [Cho16, Cho18]. Combining these with the dictionary gives Corollary 1.3 for $T$. Narbonne's thesis [Nar22, Section 1.2] contains explicit masses for $D=-15$ and for $D=-56$ that agree with Corollary 1.3. The structure of the subtraction that produces $J$ from $T$ is the same as in the supersingular formula of Ibukiyama, Katsura and Oort [IKO86].
+
+Howe [How22, Theorem 1.1 and Corollary 1.2] counts isomorphism classes of principally polarized varieties in a stratum of a simple ordinary isogeny class with a prescribed endomorphism ring. The hypotheses include a convenient order and a surjective norm on class groups. Maximal orders in CM fields and many non-maximal orders are convenient [How22, Proposition 2.3 and Corollary 3.2]. The elliptic specialization enters Section 8.1. In our square class every surface is isogenous to $E^2$ and has rational endomorphism algebra $M_2(K)$. The order $R_f$ acts by scalars.
+
+Marseglia [Mar19] describes the isomorphism classes of abelian varieties isogenous to a power of an ordinary variety, and their polarizations, by modules over an order. Achter, Altu\u{g}, Garcia and Gordon [AAGG23, Theorem A] express the automorphism-weighted size of a principally polarized isogeny class as a product of local factors when the endomorphism ring is commutative. For the square class the endomorphism ring is an order in $M_2(K)$, and Theorem 1.2 gives the weighted size in closed form.
+
+Achter and Howe [AH17, Proposition 3.2 and Section 7] bound the number $X_q$ of ordinary split isotypic principally polarized surfaces up to isomorphism, summed over traces at fixed $q$. Here $T(q,t)$ weights one such class at a fixed elliptic trace $t$ by reciprocal automorphism orders.
 
 \section*{2. Hermitian lattices attached to the isogeny class}
 Let $\pi$ be a root of $X^2-tX+q$ in $K$ and $\bar\pi=t-\pi$ its conjugate. The order $\mathbf Z[\pi]=\mathbf Z[\pi,\bar\pi]$ has discriminant $t^2-4q=D_0f^2$, so $\mathbf Z[\pi]=R_f:=\mathbf Z+f\mathcal O$.
 
 \textbf{2.1 Deligne modules.} By (Q1), the category of abelian surfaces over $\mathbf F_q$ in our isogeny class is equivalent to the category of $R_f$-lattices in $K^2$, that is, finitely generated $R_f$-submodules $L\subset K^2$ with $L\otimes\mathbf Q=K^2$, with $\pi$ acting as Frobenius. Every such $L$ satisfies Deligne's conditions: the action of $\pi$ is semisimple with characteristic polynomial $(X^2-tX+q)^2$, the reduction $X(X-t)$ of $X^2-tX+q$ modulo $p$ has the two distinct roots $0$ and $t$, so exactly half of the eigenvalues are $p$-adic units, and $q/\pi=\bar\pi\in R_f$. Morphisms of surfaces correspond to $R_f$-linear maps, so isomorphisms correspond to elements of $\mathrm{GL}_2(K)$ carrying one lattice onto the other.
+
+In particular, for the surface corresponding to $L$,
+\[\mathrm{End}_{\mathbf F_q}(A)=\mathrm{End}_{R_f}(L),\qquad
+\mathrm{End}^0_{\mathbf F_q}(A)=\mathrm{End}_K(K^2)=M_2(K).\]
+Indeed, commuting with $\pi$ over $\mathbf Q$ is equivalent to $K$-linearity. The sum includes lattices stable under larger scalar orders when $f>1$.
 
 \textbf{2.2 Polarizations.} Write $\mathcal O=\mathbf Z[\omega]$ with $\omega^2=T_0\omega-n$, put $\delta=\omega-\bar\omega$ and $\theta=\delta^{-1}$. Fix the embedding $\iota:K\to\mathbf C$ determined by the CM type of the isogeny class and replace $\omega$ by $\bar\omega$ if necessary, so that $\mathrm{Im}\,\iota(\delta)>0$. For a hermitian form $h$ on $K^2$, linear in the first variable, put
 
@@ -200,7 +214,7 @@ because $\mathrm{vol}_{dY}(X_{ij}(V_\epsilon))=\ell^{2i+j}\ell^{-2(i+j)}\rho_{ij
 We normalize by $L_\ell=(1-x\ell^{-1})^{-1}=z^{-1}$ and set
 
 \[\lambda'_\epsilon(\ell)=\frac{A+\epsilon B}{2},\qquad \frac{F(V_\epsilon)}{L_\ell}=(1-\ell^{-2})^{-1}\,\ell^{-d}\,\lambda'_\epsilon(\ell).\tag{4.2}\]
-At every $\ell\nmid D_0f$ we have $\lambda'_+=1$ and $\lambda'_-=0$.
+At every $\ell\nmid D_0f$ we have $\lambda'_+=1$ and $\lambda'_-=0$. For $k\ge1$ the computation sums the local masses over all types $0\le i\le j\le k$. The signed part of this sum gives $s_3(\ell^k)$, including at ramified dyadic places.
 
 \section*{5. Column sums: proof of Proposition 4.5}
 Put $W_{ij}=vz\,\ell^{i+2j}\rho_{ij}/\alpha_{ij}$. Lemma 4.1 gives
@@ -279,53 +293,61 @@ so that
 \[\begin{aligned}\sum_{\prod\epsilon_\ell=-1}\ \prod_{\ell\mid D_0f}\lambda'_{\epsilon_\ell}(\ell)&=\frac12\Bigl(\prod_\ell(\lambda'_++\lambda'_-)-\prod_\ell(\lambda'_+-\lambda'_-)\Bigr)\\&=\frac12\Bigl(\prod_\ell A_\ell-\prod_\ell B_\ell\Bigr)=\frac12\bigl(|D_0|f^2s_1(f)-s_3(f)\bigr),\end{aligned}\]
 and $T=\frac{H_0}{48}(|D|s_1(f)-s_3(f))$. $\square$
 
+Thus the local signed terms from Proposition 4.5 at the non-maximal places $k\ge1$ combine to give $s_3(f)$ in the global formula.
+
 \section*{8. Products of elliptic curves and Jacobians: proof of the formula for J}
 \textbf{8.1 Elliptic curves (Proposition 1.4).} By the rank-1 case of Section 2, elliptic curves over $\mathbf F_q$ with trace $t$ correspond to $R_f$-lattices $L\subset K$ up to multiplication by $K^\times$. The proof of Lemma 3.1 in rank 1 shows that every such lattice is locally principal over its multiplier ring $R_g$, $g\mid f$. Hence the classes are $\bigsqcup_{g\mid f}\mathrm{Pic}(R_g)$, with automorphism groups $R_g^\times$; every automorphism preserves the canonical principal polarization. The ideal classes of $R_g$ form $K^\times\backslash\mathbf A_{K,f}^\times/\widehat R_g^\times$, and comparing with $\mathcal O$ gives the classical formula
 
 \[\frac{h(R_g)}{|R_g^\times|}=\frac{h}{w}\prod_{\ell^i\parallel g}\ell^i\bigl(1-\chi(\ell)\ell^{-1}\bigr),\]
 because the local index $[\mathcal O_\ell^\times:R_{g,\ell}^\times]$ is $\ell^i(1-\chi(\ell)\ell^{-1})$ (Lemma 4.1 in rank 1) [Cox89, Theorem 7.24]. Summing over $g\mid f$ gives $\frac hw\prod_\ell\bigl(1+(1-x\ell^{-1})\sum_{i=1}^k\ell^i\bigr)=\frac hw s_1(f)=\frac{H_0}{2}s_1(f)$.
 
-\textbf{8.2 Decomposable surfaces.} By (Q5), a principally polarized abelian surface over $\mathbf F_q$ is a Jacobian, a product $E_1\times E_2$ with the product polarization, or the restriction of scalars of an elliptic curve over $\mathbf F_{q^2}$ with Frobenius exchanging the two geometric factors. In the last case the matrix of Frobenius on a Tate module is block-antidiagonal, so its trace is $0$; in our class the trace is $2t\neq0$. In a product, the elliptic curves $F\subset A$ with $F\cdot\Theta=1$ are exactly $E_1\times0$ and $0\times E_2$. Indeed, $F\cdot\Theta$ is the sum of the degrees of the two projections of $F$, so one projection is constant and the other has degree 1. Hence $\mathrm{Aut}(A,\Theta)$ permutes the two factors. Each factor is defined over $\mathbf F_q$ and has Weil polynomial $X^2-tX+q$, which is irreducible. Therefore $\mathrm{Aut}(E_1\times E_2)=\mathrm{Aut}E_1\times\mathrm{Aut}E_2$ for $E_1\not\cong E_2$, and $(\mathrm{Aut}E)^2\rtimes C_2$ for $E_1=E_2=E$. The weighted number of products is half the square of the elliptic mass:
+For comparison, in dimension one the stratum count in [How22, Corollary 1.2] is $h(R_g)$. In the proof of [How22, Theorem 6.1, p. 696], Howe's $F$ is our $f$ and his divisor $f$ is our $g$. For $D_0\notin\{-3,-4\}$, summing his published equation (6.1) gives the unweighted product $\sum_{g\mid f}h(R_g)=h(D_0)s_1(f)$. Each unit group then has order 2, so $M_E$ is half this sum. For $D_0=-3$ and $-4$, the orders of the unit groups at $g=1$ are 6 and 4 respectively, while for $g>1$ they are 2. Dividing each stratum by its own unit group order gives the formula above in both exceptional cases.
 
-\[\sum_{\{E_1,E_2\}}\frac{1}{|\mathrm{Aut}(E_1\times E_2)|}=\frac12\Bigl(\frac{H_0s_1(f)}{2}\Bigr)^2=\frac{H_0^2s_1(f)^2}{8}.\]
+\textbf{8.2 Decomposable surfaces.} By (Q5), a principally polarized abelian surface over $\mathbf F_q$ is a Jacobian, a product $E_1\times E_2$ with the product polarization, or the restriction of scalars of an elliptic curve over $\mathbf F_{q^2}$ with Frobenius exchanging the two geometric factors. In the last case the matrix of Frobenius on a Tate module is block-antidiagonal, so its trace is $0$; in our class the trace is $2t\neq0$. In a product, the elliptic curves $F\subset A$ with $F\cdot\Theta=1$ are exactly $E_1\times0$ and $0\times E_2$. Indeed, $F\cdot\Theta$ is the sum of the degrees of the two projections of $F$, so one projection is constant and the other has degree 1. Hence $\mathrm{Aut}(A,\Theta)$ permutes the two factors. Each factor is defined over $\mathbf F_q$ and has Weil polynomial $X^2-tX+q$, which is irreducible. Write $\lambda_i$ for the canonical polarizations and take all automorphisms over $\mathbf F_q$. The group $\mathrm{Aut}_{\mathbf F_q}(E_1\times E_2,\lambda_1\times\lambda_2)$ is $\mathrm{Aut}(E_1)\times\mathrm{Aut}(E_2)$ if $E_1\not\cong E_2$. For $E_1=E_2=E$ it is $(\mathrm{Aut}E)^2\rtimes C_2$, with $C_2$ interchanging the factors. Summing over unordered pairs gives
+
+\[\sum_{\{E_1,E_2\}}\frac{1}{|\mathrm{Aut}_{\mathbf F_q}(E_1\times E_2,\lambda_1\times\lambda_2)|}=\frac12\Bigl(\frac{H_0s_1(f)}{2}\Bigr)^2=\frac{H_0^2s_1(f)^2}{8}.\]
 \textbf{8.3 Jacobians.} For a smooth genus-2 curve the hyperelliptic involution induces $-1$ on the Jacobian. Hence $\mathrm{Aut}(C)\to\mathrm{Aut}(\mathrm{Jac}\,C,\theta)$ is an isomorphism, and the remaining principally polarized surfaces are Jacobians of curves over $\mathbf F_q$, one curve for each surface [How95, Section 13]. Subtracting 8.2 from Theorem 1.2 for $T$ gives the formula for $J$. $\square$
 
 \section*{9. Finite verification}
-The script \texttt{verify.py} uses only the Python standard library, integers and pairs of integers. A pass ends with the line \texttt{FloatOps=0 BAD=0 EXIT=0}. With \texttt{-{}-{}force-{}fail} it runs 24 planted faults; each must be rejected, and the run then ends with \texttt{EXIT=1}. The script reads exactly the files listed in \texttt{SHA256SUMS.txt} and checks their hashes. The checks are listed below; the counts refer to the present version (39,879 checks in total).
+The script \texttt{verify.py} uses only the Python standard library, integers and pairs of integers. A pass ends with the line \texttt{FloatOps=0 BAD=0 EXIT=0}. With \texttt{-{}-{}force-{}fail} it runs 24 planted faults; each must be rejected, and the run then ends with \texttt{EXIT=1}. The script ignores Git metadata and checks the SHA-256 of each non-Git file listed in \texttt{SHA256SUMS.txt}. The checks are listed below; the counts refer to the present version (39,882 checks in total).
 
 \begin{center}\small
 \begin{tabular}{lp{0.62\textwidth}l}
 \hline
 group & content & checks \\
 \hline
-meta & file list and SHA-256 sums, line endings, table headers, the identifier set S01-S21, canonical order of the local table, input ranges ($p\nmid t$, $t^2<4q$, fundamental $D_0$, $D_0f^2=t^2-4q$) & 272 \\
+meta & file list and SHA-256 sums, line endings, table headers, the identifier set S01-S21, canonical order of the local table, input ranges ($p\nmid t$, $t^2<4q$, fundamental $D_0$, $D_0f^2=t^2-4q$) & 275 \\
 closed & Theorem 1.2 at the 21 fixed samples, by cross-multiplication & 42 \\
 local & Proposition 4.5: type-by-type sums against $(A\pm B)/2$ for $\ell\le13$, $k\le6$ and all splitting types (266 parameter cells), and the 156 rows of the local table & 644 \\
 lemma & residue counts for Lemmas 4.1-4.4 in 16 local models ($\ell=2,3,5$), dyadic counts modulo 8 & 302 \\
 pfaff & Lemma 3.3 on a rational grid: alternation, $\mathrm{Pf}=\Delta$, $\det=\mathrm{Pf}^2$, recovery of $(a,b,c,e)$, and the integrality criterion, for 7,680 Gram matrices; the counterexample of Remark 3.4 & 38,405 \\
 dyadic & Lemma 4.3 tables, Lemma 6.1, Proposition 6.3 and Proposition 6.4 inside $\frac12\mathcal O^2/2\mathcal O^2$, and the volumes of Remark 6.5 & 77 \\
 global & the constant $H_0/24$ as a monomial in $\pi$, $\lvert D_0\rvert^{1/2}$ and $H_0$; the signed sum of Section 7.4 at the 21 samples & 43 \\
-census & all elliptic curves $y^2=x^3+a_2x^2+a_4x+a_6$ and all genus-2 curves $y^2=f(x)$ over $\mathbf F_3,\mathbf F_5,\mathbf F_7$: elliptic mass, $T$ and $J$ for all 22 ordinary classes $(X^2-tX+q)^2$ & 94 \\
+census & all elliptic curves $y^2=x^3+a_2x^2+a_4x+a_6$ and all genus-2 curves $y^2=f(x)$ over $\mathbf F_3,\mathbf F_5,\mathbf F_7$: measured $M_E,J$ and reconstructed $T$ for all 22 ordinary classes $(X^2-tX+q)^2$ & 94 \\
 \hline
 \end{tabular}
 \end{center}
-\textbf{The census.} For $q$ odd every genus-2 curve is $y^2=F(x,z)$ with $F$ a squarefree binary sextic form, and $\sum_C1/|\mathrm{Aut}\,C|=|\mathcal S|/|\mathrm{GL}_2(\mathbf F_q)|$ for any $\mathrm{GL}_2(\mathbf F_q)\times\mathbf F_q^\times$-stable set $\mathcal S$ of such forms, because the subgroup $\{(\lambda I,\lambda^3)\}$ acts trivially. The script counts the forms with $F(1,0)\neq0$ and uses the identity $|\mathcal S|=(q+1)\sum_{F\in\mathcal S,\,F(1,0)\ne0}(q+1-r(F))^{-1}$, where $r(F)$ is the number of rational roots. The identity follows by counting pairs $(F,P)$ with $P\in\mathbf P^1(\mathbf F_q)$ and $F(P)\ne0$. In an ordinary class $r(F)\le q$, since $r(F)=q+1$ forces trace $0$. Forms are further reduced to monic ones with vanishing $x^5$-coefficient when $p\nmid6$, using translations and scalars; the quadratic twist is counted directly. The total number of squarefree monic sextics, $q^6-q^5$, is also checked. Elliptic curves are counted as $\#\{(a_2,a_4,a_6)\}/(q(q-1))$. The point counts over $\mathbf F_q$ and $\mathbf F_{q^2}$ determine the Weil polynomial. The results are in Appendix B; all 22 classes agree with Theorem 1.2 and Proposition 1.4, including $f=2$ ($D=-16$ at $q=5$, $D=-12$ at $q=7$) and $f=3$ ($D=-27$ at $q=7$).
+\textbf{The census.} For $q$ odd every genus-2 curve is $y^2=F(x,z)$ with $F$ a squarefree binary sextic form, and $\sum_C1/|\mathrm{Aut}\,C|=|\mathcal S|/|\mathrm{GL}_2(\mathbf F_q)|$ for any $\mathrm{GL}_2(\mathbf F_q)\times\mathbf F_q^\times$-stable set $\mathcal S$ of such forms, because the subgroup $\{(\lambda I,\lambda^3)\}$ acts trivially. The script counts the forms with $F(1,0)\neq0$ and uses the identity $|\mathcal S|=(q+1)\sum_{F\in\mathcal S,\,F(1,0)\ne0}(q+1-r(F))^{-1}$, where $r(F)$ is the number of rational roots. The identity follows by counting pairs $(F,P)$ with $P\in\mathbf P^1(\mathbf F_q)$ and $F(P)\ne0$. In an ordinary class $r(F)\le q$, since $r(F)=q+1$ forces trace $0$. Forms are further reduced to monic ones with vanishing $x^5$-coefficient when $p\nmid6$, using translations and scalars; the quadratic twist is counted directly. The total number of squarefree monic sextics, $q^6-q^5$, is also checked. Elliptic curves are counted as $\#\{(a_2,a_4,a_6)\}/(q(q-1))$. The point counts over $\mathbf F_q$ and $\mathbf F_{q^2}$ determine the Weil polynomial. The results are in Appendix B; all 22 classes agree with Theorem 1.2 and Proposition 1.4, including $f=2$ ($D=-16$ at $q=5$, $D=-12$ at $q=7$) and $f=3$ ($D=-27$ at $q=7$). The curve counts give $M_E$ and $J$ directly. The script reconstructs $T=J+M_E^2/2$ using Section 8.2.
 
-\textbf{Range of the checks.} Independent pure-integer verification reproduces the closed formulas at all listed parameters and the finite local lemmas at all listed residue rings. The census of 22 classes also confirms the global constant $H_0/24$ and the sign convention of Section 7.4 at those classes. Theorem 1.2 is proved for all parameters in Sections 2 to 8 from the inputs (Q1)-(Q6).
+\textbf{Range of the checks.} Independent pure-integer verification reproduces the closed formulas at all listed parameters and the finite local lemmas at all listed residue rings. The 22 classes test the combined effect of the global constant $H_0/24$ and the signs of Section 7.4. Theorem 1.2 is proved for all parameters in Sections 2 to 8 from the inputs (Q1)-(Q6).
 
 \section*{10. Prior work and attribution}
-\textbf{10.1 Attribution.} Theorem and equation numbers for [GY00] and [JZ] follow the author's manuscript and arXiv version 2, respectively.
+\textbf{10.1 Attribution.} Theorem and equation numbers for [GY00] and [JZ] follow the authors' manuscript and arXiv version 2, respectively.
 
 \begin{itemize}
 \item The lattice correspondence of Section 2 and Corollary 2.2 is [KNRR22, Corollary 3.6] (see also Lemmas 2.12 and 2.19, Proposition 2.13 and Algorithm 2 there); the relation $fM^\#\subset L\subset M$ for $M=\mathcal OL$ and the treatment of non-maximal orders through sublattices are theirs. The dyadic unit norm groups of Lemma 4.3 agree with [KNRR22, Lemma 2.19].
-\item For $f=1$, the genus masses and partial masses of unimodular hermitian lattices over the maximal order, including the dyadic odd and even genera, are in [JZ, Proposition 2.1, Corollary 2.2, Theorems 2.3 and 4.1, (4)-(6), Proposition 4.2], which rests on [GY00]. Combined with the correspondence of [KNRR22] and the local signs of Section 4.4, these results give Corollary 1.3 for $T$. In [JZ, v2, (5)] the norm-residue index in the row for odd primes is printed as 2. Here each place $\ell$ is computed directly in Lemma 4.4, and the odd ramified unimodular factor $1+\epsilon/\ell$ follows from the orthogonal group orders in [GY00, (6.3.9), (7.3)].
+\item For $f=1$, the genus masses and partial masses of unimodular hermitian lattices over the maximal order, including the dyadic odd and even genera, are in [JZ, Proposition 2.1, Corollary 2.2, Theorems 2.3 and 4.1, (4)-(6), Proposition 4.2], which rests on [GY00]. Combined with the correspondence of [KNRR22] and the local signs of Section 4.4, these results give Corollary 1.3 for $T$. In [JZ, v2, (5)] the norm-residue symbol subscript in the row for odd primes is printed as 2. Here each place $\ell$ is computed directly in Lemma 4.4, and the odd ramified unimodular factor $1+\epsilon/\ell$ follows from the orthogonal group orders in [GY00, (6.3.9), (7.3)].
+
+  To see the sum explicitly, let $r$ count the ramified finite primes and put $d_\ell=v_\ell(D_0)$. The full genus mass in the proof of [JZ, Proposition 4.2] has common factor $2^{1-r}|D_0|H_0/48$ in rank two. At ramified 2 the odd genus contributes $3/4$. For $d_2=2$ the even contribution is $1/2$ for positive sign and zero otherwise. For $d_2=3$ it is $(1+\epsilon_2/2)/4$. Thus the combined local factor at every ramified prime is $1+\epsilon_\ell/\ell^{d_\ell}$. By Section 7.4 the sign sum is
+  \[\sum_{\prod\epsilon_\ell=-1}\prod_{\ell\mid D_0}(1+\epsilon_\ell/\ell^{d_\ell})=2^{r-1}(1-|D_0|^{-1}).\]
+  This gives $T$ in Corollary 1.3. Subtracting $H_0^2/8$ gives $J$.
 \item The local densities of Gan and Yu [GY00] concern lattices that are locally free over maximal orders; their list of dyadic cases (9.3) does not contain the ramified quadratic extensions, which are treated by Cho [Cho16, Theorem 5.2; Cho18]. The Tamagawa number $\tau=2$ is [GY00, (10.9)].
 \item Narbonne's thesis [Nar22, Section 1.2, pp. 56-63] gives the masses $1/8+1/8$ and $1/4+1/12$ of the two genera at $D=-15$ and the genus masses at $D=-56$; their sums agree with Corollary 1.3 ($T=7/12$ at $(q,t)=(4,1)$ and $T=55/12$ at $(23,6)$).
 \item The supersingular analogue is [IKO86, Theorems 2.10 and 2.15, (3.1)-(3.3), Proposition 3.1]. Their group $RA(C)$ is the automorphism group modulo the hyperelliptic involution, so the normalization differs from Definition 1.1 by a factor 2. The structure ``surface mass minus half the square of the elliptic mass'' is the same as in the present Section 8.
-\item The surfaces counted by $T$ are the ``ordinary split isotypic'' surfaces of [AH17, Proposition 3.2 and Section 7], where upper bounds are proved.
+\item Achter and Howe [AH17, Proposition 3.2 and Section 7] bound the number $X_q$ of ordinary split isotypic principally polarized surfaces up to isomorphism, summed over traces at fixed $q$. Here $T(q,t)$ weights one such class at a fixed elliptic trace $t$ by reciprocal automorphism orders. The simple ordinary strata of [How22, Theorem 1.1 and Corollary 1.2] have CM fields as rational endomorphism algebras. Proposition 2.3 there concerns maximal orders in those fields. Even for $f=1$ the square class has algebra $M_2(K)$.
 \item Hashimoto and Koseki [HK89b] compute class numbers of binary unimodular hermitian lattices over maximal orders; see also [HK89a]. Elstrodt, Grunewald and Mennicke [EGM87, (3.17), (3.18), (4.1)] give the mass of free binary hermitian forms over the maximal order.
 \item Class numbers of binary quaternion hermitian forms, which enter on the supersingular side, are the subject of Hashimoto and Ibukiyama [HI80, HI82], as cited in [IKO86].
-\item Over algebraically closed fields, Hayashida [Hay68] counted principal polarizations and genus-2 curves on $E\times E$ for $E$ with complex multiplication by a maximal order, and Kani [Kan26, Theorems 7 and 46] gives the number of genus-2 curves on a product surface $E\times E'$ with complex multiplication by arbitrary orders, in a compact form when the discriminant of the degree form is odd (Theorem 7). These count curves on one geometric surface without automorphism weights; Theorem 1.2 sums over all $\mathbf F_q$-isomorphism classes in an isogeny class with weights $1/|\mathrm{Aut}|$. Howe, Nart and Ritzenthaler [HNR09, Theorem 2.3] show that the class contains a Jacobian if and only if $t^2-4q\notin\{-3,-4,-7\}$; Theorem 1.2 gives $J=0$ exactly in these three cases.
+\item Over algebraically closed fields, Hayashida [Hay68] counted principal polarizations and genus-2 curves on $E\times E$ for $E$ with complex multiplication by a maximal order, and Kani [Kan26, Theorems 7 and 46] gives the number of genus-2 curves on a product surface $E\times E'$ with complex multiplication by arbitrary orders, in a compact form when the discriminant of the degree form is odd (Theorem 7). These count curves on one geometric surface without automorphism weights; Theorem 1.2 sums over all $\mathbf F_q$-isomorphism classes in an isogeny class with weights $1/|\mathrm{Aut}|$. Howe, Nart and Ritzenthaler [HNR09, Theorem 2.3] show that the class contains a Jacobian if and only if $t^2-4q\notin\{-3,-4,-7\}$. Since every curve has positive weight, their existence theorem already determines the three cases $J=0$.
 \end{itemize}
 \textbf{10.2 Preprints of 2026.} Three preprints of 2026, in the versions available on 2026-12-26, treat neighbouring questions.
 
@@ -336,12 +358,14 @@ census & all elliptic curves $y^2=x^3+a_2x^2+a_4x+a_6$ and all genus-2 curves $y
 \end{itemize}
 \section*{References}
 \begin{itemize}
+\item {[AAGG23]} J. D. Achter, S. A. Altu\u{g}, L. Garcia and J. Gordon (with an appendix by W.-W. Li and T. Rüd), Counting abelian varieties over finite fields via Frobenius densities, Algebra Number Theory 17 (2023), no. 7, 1239--1280. \href{https://doi.org/10.2140/ant.2023.17.1239}{doi:10.2140/ant.2023.17.1239}, \href{https://arxiv.org/abs/1905.11603}{arXiv:1905.11603}.
 \item {[AH17]} J. Achter and E. W. Howe, Split abelian surfaces over finite fields and reductions of genus-2 curves, Algebra Number Theory 11 (2017), 39-76; arXiv:1510.00481.
 \item {[Cho16]} S. Cho, Group schemes and local densities of ramified hermitian lattices in residue characteristic 2, Part I, Algebra Number Theory 10 (2016), 451-532; arXiv:1210.7894.
 \item {[Cho18]} S. Cho, Group schemes and local densities of ramified hermitian lattices in residue characteristic 2, Part II, Forum Math. 30 (2018), 1487-1520; arXiv:1806.00726.
 \item {[Cox89]} D. A. Cox, Primes of the form $x^2+ny^2$, Wiley, 1989.
 \item {[Del69]} P. Deligne, Variétés abéliennes ordinaires sur un corps fini, Invent. Math. 8 (1969), 238-243.
 \item {[EGM87]} J. Elstrodt, F. Grunewald and J. Mennicke, Zeta-functions of binary Hermitian forms and special values of Eisenstein series on three-dimensional hyperbolic space, Math. Ann. 277 (1987), 655-708.
+\item {[GGR05]} J. González, J. Guàrdia and V. Rotger, Abelian surfaces of $\mathrm{GL}_2$-type as Jacobians of curves, Acta Arith. 116 (2005), 263--287.
 \item {[Gro21]} B. H. Gross, Incoherent definite spaces and Shimura varieties, in: Relative Trace Formulas, Simons Symposia, Springer, 2021 (preprint version).
 \item {[GY00]} W. T. Gan and J.-K. Yu, Group schemes and local densities, Duke Math. J. 105 (2000), 497-524.
 \item {[Hay68]} T. Hayashida, A class number associated with the product of an elliptic curve with itself, J. Math. Soc. Japan 20 (1968), 26-43.
@@ -352,6 +376,7 @@ census & all elliptic curves $y^2=x^3+a_2x^2+a_4x+a_6$ and all genus-2 curves $y
 \item {[HLSYZ26]} Q. He, C. Li, Y. Shi, T. Yang and B. Zhu, Functional equations for local density polynomials, intertwining operators and local gamma factors, arXiv:2612.15718v1 (2026).
 \item {[HNR09]} E. W. Howe, E. Nart and C. Ritzenthaler, Jacobians in isogeny classes of abelian surfaces over finite fields, Ann. Inst. Fourier 59 (2009), 239-289; arXiv:math/0607515.
 \item {[How95]} E. W. Howe, Principally polarized ordinary abelian varieties over finite fields, Trans. Amer. Math. Soc. 347 (1995), 2361-2401.
+\item {[How22]} E. W. Howe, Variations in the distribution of principally polarized abelian varieties among isogeny classes, Annales Henri Lebesgue 5 (2022), 677--702. \href{https://doi.org/10.5802/ahl.133}{doi:10.5802/ahl.133}, \href{https://arxiv.org/abs/2005.14365}{arXiv:2005.14365}.
 \item {[IKO86]} T. Ibukiyama, T. Katsura and F. Oort, Supersingular curves of genus two and class numbers, Compositio Math. 57 (1986), 127-152.
 \item {[Jac62]} R. Jacobowitz, Hermitian forms over local fields, Amer. J. Math. 84 (1962), 441-465.
 \item {[JZ]} M. Jürgens and M. C. Zimmermann, Steinitz classes and partial genera of unimodular lattices over imaginary-quadratic fields, arXiv:1512.03297v2; published in J. Number Theory (2017), doi:10.1016/j.jnt.2017.01.004.
@@ -361,6 +386,7 @@ census & all elliptic curves $y^2=x^3+a_2x^2+a_4x+a_6$ and all genus-2 curves $y
 \item {[Lan35]} W. Landherr, Äquivalenz Hermitescher Formen über einem beliebigen algebraischen Zahlkörper, Abh. Math. Sem. Univ. Hamburg 11 (1935), 245-248.
 \item {[LX26]} Y. Lin and J. Xue, The spinor type number formula for totally definite quaternion orders, arXiv:2601.07171v1 (2026).
 \item {[LXY26]} Y. Lin, J. Xue and C.-F. Yu, Polarized superspecial abelian varieties over $\mathbf F_p$ via hermitian lattices, arXiv:2603.03721v1 (2026).
+\item {[Mar19]} S. Marseglia, Computing abelian varieties over finite fields isogenous to a power, Res. Number Theory 5 (2019), no. 4, Paper No. 35. \href{https://doi.org/10.1007/s40993-019-0174-x}{doi:10.1007/s40993-019-0174-x}, \href{https://arxiv.org/abs/1808.03673}{arXiv:1808.03673}.
 \item {[Nar22]} F. Narbonne, Produits polarisés de courbes elliptiques à multiplication complexe et applications aux courbes de petit genre, doctoral thesis, Université de Rennes 1, 2022.
 \end{itemize}
 \section*{Appendix A. Local factors $\lambda'_\epsilon=(A+\epsilon B)/2$ (excerpt)}
@@ -386,13 +412,13 @@ $d$ & $\chi(2)$ & $k$ & $\lambda'_-$ & $\lambda'_+$ \\
 \hline
 \end{tabular}
 \end{center}
-\section*{Appendix B. Direct count over $\mathbf F_3$, $\mathbf F_5$, $\mathbf F_7$}
-Each row was obtained by counting all curves; the values coincide with Proposition 1.4 and Theorem 1.2. The classes for $t$ and $-t$ are quadratic twists of each other and have the same values.
+\clearpage\section*{Appendix B. Curve census over $\mathbf F_3$, $\mathbf F_5$, $\mathbf F_7$}
+The curve counts give $M_E$ and $J$ directly. The script reconstructs $T=J+M_E^2/2$ using Section 8.2. The values agree with Proposition 1.4 and Theorem 1.2. The classes for $t$ and $-t$ are quadratic twists of each other and have the same values.
 
 \begin{center}\small
 \begin{tabular}{lllllll}
 \hline
-$q$ & $\pm t$ & $D_0$ & $f$ & elliptic mass & $T$ & $J$ \\
+$q$ & $\pm t$ & $D_0$ & $f$ & $M_E$ & $T$ & $J$ \\
 \hline
 3 & 1 & $-11$ & 1 & 1/2 & 5/24 & 1/12 \\
 3 & 2 & $-8$ & 1 & 1/2 & 7/48 & 1/48 \\
@@ -408,4 +434,6 @@ $q$ & $\pm t$ & $D_0$ & $f$ & elliptic mass & $T$ & $J$ \\
 \hline
 \end{tabular}
 \end{center}
+\section*{AI-assisted research disclosure}
+Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, and drafting. I directed the research, set the verification standards, reviewed all results, and take full responsibility for the content.
 \end{document}
