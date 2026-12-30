@@ -14,7 +14,7 @@
 
 \title{Principally polarized abelian surfaces and genus-2 curves in ordinary square isogeny classes: an explicit mass formula for every conductor}
 \author{Kangsu Kim \\ K$\Lambda$RMA Research \\ \small ORCID 0009-0003-3133-8151 \quad \texttt{KARMA082@proton.me}}
-\date{Release v1.0.3, 2026-12-27. Licence: MIT.}
+\date{Release v1.0.4, 2026-12-30. Licence: MIT.}
 \begin{document}
 \maketitle
 \section*{Abstract}
@@ -237,7 +237,7 @@ so the weighted $j$-th column sum is
 Telescoping from $W_{00}=1=s_3(1)$ gives $s_3(\ell^k)$. Multiplying the first sum by $\ell^d$ gives $A$. $\square$
 
 \section*{6. The dyadic anisotropic plane}
-This section gives an independent description of the dyadic factor $F(V_-)$ at $k=0$. It is not used in the proof of Theorem 1.2; it isolates two points where care is needed: the normalization of the diagonal entry (Lemma 6.1), and the fact that the prime ideal of the quaternion order is self-dual only for $d=3$ (Proposition 6.3).
+This section gives a separate description of the dyadic factor $F(V_-)$ at $k=0$. It is not used in the proof of Theorem 1.2; it isolates two points where care is needed: the normalization of the diagonal entry (Lemma 6.1), and the fact that the prime ideal of the quaternion order is self-dual only for $d=3$ (Proposition 6.3).
 
 Let $K=\mathbf Q_2(\omega)$, $\omega^2=-n$, be one of the six fields of Lemma 4.3, and $\varpi$ a uniformizer ($\varpi=\omega$ for even $n$, $\varpi=1+\omega$ for odd $n$), so that $v_2(N\varpi)=1$ and $v_2(N(y))=v_K(y)$. Let $V^-$ be the anisotropic hermitian plane.
 
@@ -309,14 +309,14 @@ For comparison, in dimension one the stratum count in [How22, Corollary 1.2] is 
 \textbf{8.3 Jacobians.} For a smooth genus-2 curve the hyperelliptic involution induces $-1$ on the Jacobian. Hence $\mathrm{Aut}(C)\to\mathrm{Aut}(\mathrm{Jac}\,C,\theta)$ is an isomorphism, and the remaining principally polarized surfaces are Jacobians of curves over $\mathbf F_q$, one curve for each surface [How95, Section 13]. Subtracting 8.2 from Theorem 1.2 for $T$ gives the formula for $J$. $\square$
 
 \section*{9. Finite verification}
-The script \texttt{verify.py} uses only the Python standard library, integers and pairs of integers. A pass ends with the line \texttt{FloatOps=0 BAD=0 EXIT=0}. With \texttt{-{}-{}force-{}fail} it runs 24 planted faults; each must be rejected, and the run then ends with \texttt{EXIT=1}. The script ignores Git metadata and checks the SHA-256 of each non-Git file listed in \texttt{SHA256SUMS.txt}. The checks are listed below; the counts refer to the present version (39,882 checks in total).
+The script \texttt{verify.py} uses only the Python standard library, integers and pairs of integers. A pass ends with the line \texttt{FloatOps=0 BAD=0 EXIT=0}. With \texttt{-{}-{}force-{}fail} it runs 24 planted faults; each must be rejected, and the run then ends with \texttt{EXIT=1}. The script checks the SHA-256 of each file listed in \texttt{SHA256SUMS.txt}. The checks are listed below; the counts refer to the present version (39,880 checks in total).
 
 \begin{center}\small
 \begin{tabular}{lp{0.62\textwidth}l}
 \hline
 group & content & checks \\
 \hline
-meta & file list and SHA-256 sums, line endings, table headers, the identifier set S01-S21, canonical order of the local table, input ranges ($p\nmid t$, $t^2<4q$, fundamental $D_0$, $D_0f^2=t^2-4q$) & 275 \\
+meta & file list and SHA-256 sums, line endings, table headers, the identifier set S01-S21, canonical order of the local table, input ranges ($p\nmid t$, $t^2<4q$, fundamental $D_0$, $D_0f^2=t^2-4q$) & 273 \\
 closed & Theorem 1.2 at the 21 fixed samples, by cross-multiplication & 42 \\
 local & Proposition 4.5: type-by-type sums against $(A\pm B)/2$ for $\ell\le13$, $k\le6$ and all splitting types (266 parameter cells), and the 156 rows of the local table & 644 \\
 lemma & residue counts for Lemmas 4.1-4.4 in 16 local models ($\ell=2,3,5$), dyadic counts modulo 8 & 302 \\
@@ -329,7 +329,7 @@ census & all elliptic curves $y^2=x^3+a_2x^2+a_4x+a_6$ and all genus-2 curves $y
 \end{center}
 \textbf{The census.} For $q$ odd every genus-2 curve is $y^2=F(x,z)$ with $F$ a squarefree binary sextic form, and $\sum_C1/|\mathrm{Aut}\,C|=|\mathcal S|/|\mathrm{GL}_2(\mathbf F_q)|$ for any $\mathrm{GL}_2(\mathbf F_q)\times\mathbf F_q^\times$-stable set $\mathcal S$ of such forms, because the subgroup $\{(\lambda I,\lambda^3)\}$ acts trivially. The script counts the forms with $F(1,0)\neq0$ and uses the identity $|\mathcal S|=(q+1)\sum_{F\in\mathcal S,\,F(1,0)\ne0}(q+1-r(F))^{-1}$, where $r(F)$ is the number of rational roots. The identity follows by counting pairs $(F,P)$ with $P\in\mathbf P^1(\mathbf F_q)$ and $F(P)\ne0$. In an ordinary class $r(F)\le q$, since $r(F)=q+1$ forces trace $0$. Forms are further reduced to monic ones with vanishing $x^5$-coefficient when $p\nmid6$, using translations and scalars; the quadratic twist is counted directly. The total number of squarefree monic sextics, $q^6-q^5$, is also checked. Elliptic curves are counted as $\#\{(a_2,a_4,a_6)\}/(q(q-1))$. The point counts over $\mathbf F_q$ and $\mathbf F_{q^2}$ determine the Weil polynomial. The results are in Appendix B; all 22 classes agree with Theorem 1.2 and Proposition 1.4, including $f=2$ ($D=-16$ at $q=5$, $D=-12$ at $q=7$) and $f=3$ ($D=-27$ at $q=7$). The curve counts give $M_E$ and $J$ directly. The script reconstructs $T=J+M_E^2/2$ using Section 8.2.
 
-\textbf{Range of the checks.} Independent pure-integer verification reproduces the closed formulas at all listed parameters and the finite local lemmas at all listed residue rings. The 22 classes test the combined effect of the global constant $H_0/24$ and the signs of Section 7.4. Theorem 1.2 is proved for all parameters in Sections 2 to 8 from the inputs (Q1)-(Q6).
+\textbf{Range of the checks.} Exact integer verification reproduces the closed formulas at all listed parameters and the finite local lemmas at all listed residue rings. The 22 classes test the combined effect of the global constant $H_0/24$ and the signs of Section 7.4. Theorem 1.2 is proved for all parameters in Sections 2 to 8 from the inputs (Q1)-(Q6).
 
 \section*{10. Prior work and attribution}
 \textbf{10.1 Attribution.} Theorem and equation numbers for [GY00] and [JZ] follow the authors' manuscript and arXiv version 2, respectively.
@@ -349,7 +349,7 @@ census & all elliptic curves $y^2=x^3+a_2x^2+a_4x+a_6$ and all genus-2 curves $y
 \item Class numbers of binary quaternion hermitian forms, which enter on the supersingular side, are the subject of Hashimoto and Ibukiyama [HI80, HI82], as cited in [IKO86].
 \item Over algebraically closed fields, Hayashida [Hay68] counted principal polarizations and genus-2 curves on $E\times E$ for $E$ with complex multiplication by a maximal order, and Kani [Kan26, Theorems 7 and 46] gives the number of genus-2 curves on a product surface $E\times E'$ with complex multiplication by arbitrary orders, in a compact form when the discriminant of the degree form is odd (Theorem 7). These count curves on one geometric surface without automorphism weights; Theorem 1.2 sums over all $\mathbf F_q$-isomorphism classes in an isogeny class with weights $1/|\mathrm{Aut}|$. Howe, Nart and Ritzenthaler [HNR09, Theorem 2.3] show that the class contains a Jacobian if and only if $t^2-4q\notin\{-3,-4,-7\}$. Since every curve has positive weight, their existence theorem already determines the three cases $J=0$.
 \end{itemize}
-\textbf{10.2 Preprints of 2026.} Three preprints of 2026, in the versions available on 2026-12-26, treat neighbouring questions.
+\textbf{10.2 Preprints of 2026.} Three preprints of 2026 treat neighbouring questions.
 
 \begin{itemize}
 \item He, Li, Shi, Yang and Zhu [HLSYZ26] extend the functional equation of the local density polynomials $\mathrm{Den}(M,L,X)$ from self-dual to vertex lattices, in the orthogonal and in the hermitian case. They work with lattices over the maximal order $\mathcal O_E$ of $E$ split, inert or ramified, and the main theorem is stated for odd residue characteristic [HLSYZ26, Theorem 1.3.1]. Their densities are representation densities of $\mathcal O_E$-lattices. Section 4 of this paper treats lattices over the non-maximal orders $R_k=\mathbf Z_\ell+\ell^k\mathcal O$ through the sum over the types $(i,j)$, for every $\ell$ including $\ell=2$. For a self-dual $\mathcal O_E$-lattice their normalizing factor $\mathrm{Den}(M_0,M_0,X)$ is a classical self-representation density, the kind of quantity behind the case $k=0$ of Proposition 4.5.

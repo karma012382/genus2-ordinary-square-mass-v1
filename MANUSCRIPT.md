@@ -2,16 +2,12 @@
 
 Kangsu Kim · KΛRMA Research · ORCID 0009-0003-3133-8151 · KARMA082@proton.me
 
-Release v1.0.3, 2026-12-27. Licence: MIT.
+Release v1.0.4, 2026-12-30. Licence: MIT.
 
 ## Abstract
 
 Let $q=p^a$ and let $t$ be an integer with $p\nmid t$ and $t^2<4q$. Write $t^2-4q=D_0f^2$ with $D_0$ a fundamental discriminant. We compute the weighted number $T$ of principally polarized abelian surfaces over $\mathbf F_q$ with Weil polynomial $(X^2-tX+q)^2$, and the weighted number $J$ of smooth genus-2 curves over $\mathbf F_q$ whose Jacobian has this Weil polynomial. For every conductor $f$,
-
-```math
-T=\frac{H_0}{48}\bigl(|D|\,s_1(f)-s_3(f)\bigr),\qquad J=T-\frac{H_0^2\,s_1(f)^2}{8},
-```
-
+$$T=\frac{H_0}{48}\bigl(|D|\,s_1(f)-s_3(f)\bigr),\qquad J=T-\frac{H_0^2\,s_1(f)^2}{8},$$
 where $D=t^2-4q$, $H_0=2h(D_0)/w(D_0)$, and $s_r$ is an explicit multiplicative function. We evaluate the local masses of self-dual rank-two lattices over the non-maximal orders $\mathbf Z_\ell+\ell^k\mathcal O_\ell$ for $k\ge1$, including ramification at 2. Summing over the admissible hermitian planes gives the global formula. For $f=1$ both masses follow from earlier lattice mass formulas and the elliptic product calculation. An exact-integer script counts curves over $\mathbf F_3$, $\mathbf F_5$ and $\mathbf F_7$ and reconstructs the surface mass.
 
 ## 1. Introduction
@@ -19,32 +15,17 @@ where $D=t^2-4q$, $H_0=2h(D_0)/w(D_0)$, and $s_r$ is an explicit multiplicative 
 ### 1.1 Statement
 
 Throughout, $q=p^a$ is a prime power and $t\in\mathbf Z$ satisfies $p\nmid t$ and $t^2<4q$. The polynomial $X^2-tX+q$ is then the Weil polynomial of an isogeny class of ordinary elliptic curves over $\mathbf F_q$, and $(X^2-tX+q)^2$ is the Weil polynomial of the isogeny class of $E\times E$ for any curve $E$ in it. Put
-
-```math
-D=t^2-4q=D_0f^2,
-```
-
+$$D=t^2-4q=D_0f^2,$$
 where $D_0<0$ is the discriminant of the imaginary quadratic field $K=\mathbf Q(\sqrt D)$ and $f\ge1$. Let $\mathcal O$ be the ring of integers of $K$, $w=|\mathcal O^\times|$, $h=h(D_0)$ the class number, $\chi=\left(\frac{D_0}{\cdot}\right)$ the Kronecker character and
-
-```math
-H_0=\frac{2h}{w}.
-```
-
+$$H_0=\frac{2h}{w}.$$
 For $r\ge1$ define a multiplicative function of $f$ by
-
-```math
-s_r(\ell^k)=\ell^{rk}+\bigl(1-\chi(\ell)\bigr)\sum_{b=0}^{k-1}\ell^{rb}\qquad(\ell\ \text{prime},\ k\ge0),
-```
-
+$$s_r(\ell^k)=\ell^{rk}+\bigl(1-\chi(\ell)\bigr)\sum_{b=0}^{k-1}\ell^{rb}\qquad(\ell\ \text{prime},\ k\ge0),$$
 so that $s_r(1)=1$ and the empty sum is $0$.
 
 **Definition 1.1.** $T=T(q,t)$ is the sum, over the $\mathbf F_q$-isomorphism classes of principally polarized abelian surfaces $(A,\lambda)$ over $\mathbf F_q$ with Weil polynomial $(X^2-tX+q)^2$, of $1/|\mathrm{Aut}(A,\lambda)|$. $J=J(q,t)$ is the sum, over the $\mathbf F_q$-isomorphism classes of smooth projective geometrically integral curves $C/\mathbf F_q$ of genus 2 whose Jacobian has Weil polynomial $(X^2-tX+q)^2$, of $1/|\mathrm{Aut}_{\mathbf F_q}(C)|$.
 
 **Theorem 1.2.** For every $q$, $t$ as above,
-
-```math
-T=\frac{H_0}{48}\bigl(|D|\,s_1(f)-s_3(f)\bigr),\qquad J=T-\frac{H_0^2\,s_1(f)^2}{8}.
-```
+$$T=\frac{H_0}{48}\bigl(|D|\,s_1(f)-s_3(f)\bigr),\qquad J=T-\frac{H_0^2\,s_1(f)^2}{8}.$$
 
 **Corollary 1.3 (maximal scalar order).** If $f=1$, so $R_f=\mathcal O_K$, then $T=H_0(|D_0|-1)/48$ and $J=H_0(|D_0|-1-6H_0)/48$.
 
@@ -84,18 +65,11 @@ Let $\pi$ be a root of $X^2-tX+q$ in $K$ and $\bar\pi=t-\pi$ its conjugate. The 
 **2.1 Deligne modules.** By (Q1), the category of abelian surfaces over $\mathbf F_q$ in our isogeny class is equivalent to the category of $R_f$-lattices in $K^2$, that is, finitely generated $R_f$-submodules $L\subset K^2$ with $L\otimes\mathbf Q=K^2$, with $\pi$ acting as Frobenius. Every such $L$ satisfies Deligne's conditions: the action of $\pi$ is semisimple with characteristic polynomial $(X^2-tX+q)^2$, the reduction $X(X-t)$ of $X^2-tX+q$ modulo $p$ has the two distinct roots $0$ and $t$, so exactly half of the eigenvalues are $p$-adic units, and $q/\pi=\bar\pi\in R_f$. Morphisms of surfaces correspond to $R_f$-linear maps, so isomorphisms correspond to elements of $\mathrm{GL}_2(K)$ carrying one lattice onto the other.
 
 In particular, for the surface corresponding to $L$,
-
-```math
-\mathrm{End}_{\mathbf F_q}(A)=\mathrm{End}_{R_f}(L),\qquad \mathrm{End}^0_{\mathbf F_q}(A)=\mathrm{End}_K(K^2)=M_2(K).
-```
-
+$$\mathrm{End}_{\mathbf F_q}(A)=\mathrm{End}_{R_f}(L),\qquad \mathrm{End}^0_{\mathbf F_q}(A)=\mathrm{End}_K(K^2)=M_2(K).$$
 Indeed, commuting with $\pi$ over $\mathbf Q$ is equivalent to $K$-linearity. The sum includes lattices stable under larger scalar orders when $f>1$.
 
 **2.2 Polarizations.** Write $\mathcal O=\mathbf Z[\omega]$ with $\omega^2=T_0\omega-n$, put $\delta=\omega-\bar\omega$ and $\theta=\delta^{-1}$. Fix the embedding $\iota:K\to\mathbf C$ determined by the CM type of the isogeny class and replace $\omega$ by $\bar\omega$ if necessary, so that $\mathrm{Im}\,\iota(\delta)>0$. For a hermitian form $h$ on $K^2$, linear in the first variable, put
-
-```math
-E_h(x,y)=\mathrm{Tr}_{K/\mathbf Q}\bigl(\theta\,h(x,y)\bigr).
-```
+$$E_h(x,y)=\mathrm{Tr}_{K/\mathbf Q}\bigl(\theta\,h(x,y)\bigr).$$
 
 **Lemma 2.1.** (a) $E_h$ is alternating and $E_h(ax,y)=E_h(x,\bar ay)$ for $a\in K$. Conversely, every alternating $\mathbf Q$-bilinear form $E$ on $K^2$ with $E(ax,y)=E(x,\bar ay)$ equals $E_h$ for a unique hermitian $h$. (b) For $z=s+u\omega$ with $s,u\in\mathbf Q$ one has $\mathrm{Tr}_{K/\mathbf Q}(\theta z)=u$; thus $E_h$ takes the $\omega$-coefficient of $h$. (c) If $M$ is an $\mathcal O$-lattice, its dual $M^\#=\{z:E_h(z,M)\subset\mathbf Z\}$ equals $\{z:h(z,M)\subset\mathcal O\}$.
 
@@ -122,39 +96,19 @@ Put $L_0=\mathbf Z_\ell u\oplus\mathbf Z_\ell v\subset L$. Then $M=L_0\oplus\ome
 *Proof.* The conditions on $g_{11}$, $g_{12}$ and $g_{22}$ follow from $1\in R_j\subset R_i$. For $g_{21}$ we need $\{z\in\mathcal O:zR_i\subset R_j\}=\ell^{j-i}R_i$. Write $z=s+u\omega$. Then $z\in R_j$ means $\ell^j\mid u$, and $\ell^i\omega z=-\ell^iun+\ell^i(s+uT_0)\omega\in R_j$ means $\ell^{j-i}\mid s+uT_0$, hence $\ell^{j-i}\mid s$. So $z\in\ell^{j-i}\mathbf Z_\ell+\ell^j\mathcal O=\ell^{j-i}R_i$, and the converse is clear. The volumes of $R_i$, $\ell^{j-i}R_i$ and $R_j$ are $\ell^{-i}$, $\ell^{-2(j-i)-i}$ and $\ell^{-j}$, with product $\ell^{-i}\cdot\ell^{-i}\cdot\ell^{i-2j}\cdot\ell^{-j}=\ell^{-i-3j}$. Every automorphism of $L$ preserves $M=\mathcal OL$ and so lies in $\mathrm{GL}_2(\mathcal O)$. Conversely, if $g\in\mathrm{End}(L)\cap\mathrm{GL}_2(\mathcal O)$, then $g$ preserves $M$ and the index $[M:gL]=[M:L]$, so $gL\subset L$ forces $gL=L$. $\square$
 
 **Gram coordinates.** For $L=R_iu\oplus R_jv$ and a hermitian form $h$ write
-
-```math
-h(u,u)=\ell^{-i}a,\qquad h(v,v)=\ell^{-j}b,\qquad h(u,v)=\ell^{-i}w,\qquad w=c+\ell^ie\,\omega,
-```
-
+$$h(u,u)=\ell^{-i}a,\qquad h(v,v)=\ell^{-j}b,\qquad h(u,v)=\ell^{-i}w,\qquad w=c+\ell^ie\,\omega,$$
 with $a,b,c,e\in\mathbf Q_\ell$; every hermitian form has unique such coordinates. Put
-
-```math
-\Delta=ab-\ell^{j-i}N(w)=\ell^{i+j}\det H,\qquad N(w)=c^2+T_0\ell^ice+n\ell^{2i}e^2,
-```
-
+$$\Delta=ab-\ell^{j-i}N(w)=\ell^{i+j}\det H,\qquad N(w)=c^2+T_0\ell^ice+n\ell^{2i}e^2,$$
 where $H$ is the Gram matrix of $h$ in the basis $(u,v)$.
 
 **Lemma 3.3 (integrality criterion).** $L$ is self-dual for $E_h$ if and only if $a,b,c,e\in\mathbf Z_\ell$ and $\Delta\in\mathbf Z_\ell^\times$.
 
 *Proof.* Use the $\mathbf Z_\ell$-basis $(e_1,e_2,e_3,e_4)=(u,\ell^i\omega u,v,\ell^j\omega v)$ of $L$ and put $p_{rs}=E_h(e_r,e_s)$. By Lemma 2.1(b), $E_h$ is the $\omega$-coefficient of $h$, and $h(\alpha y,\beta y')=\alpha\bar\beta\,h(y,y')$. Using $\bar\omega=T_0-\omega$ and $\omega\bar\omega=n$ one finds
-
-```math
-(p_{12},p_{13},p_{14},p_{23},p_{24},p_{34})=\bigl(-a,\ e,\ -\ell^{j-i}c,\ c+\ell^iT_0e,\ \ell^{i+j}ne,\ -b\bigr).
-```
-
+$$(p_{12},p_{13},p_{14},p_{23},p_{24},p_{34})=\bigl(-a,\ e,\ -\ell^{j-i}c,\ c+\ell^iT_0e,\ \ell^{i+j}ne,\ -b\bigr).$$
 For instance $p_{23}$ is the $\omega$-coefficient of $\omega w=c\omega+\ell^ie(T_0\omega-n)$, and $p_{14}$ is $\ell^{j-i}$ times the $\omega$-coefficient of $(T_0-\omega)w$, which is $-c$. The lattice is self-dual if and only if the matrix $P=(p_{rs})$ lies in $\mathrm{GL}_4(\mathbf Z_\ell)$, that is, its entries are integral and $\det P$ is a unit; for an integral matrix with unit determinant the adjugate gives an integral inverse. If the six entries are integral, then $a=-p_{12}$, $b=-p_{34}$, $e=p_{13}$ and
-
-```math
-c=p_{23}-\ell^iT_0\,p_{13}
-```
-
+$$c=p_{23}-\ell^iT_0\,p_{13}$$
 are integral. Conversely, if $a,b,c,e$ are integral, all six entries are integral because $j\ge i$. Finally
-
-```math
-\mathrm{Pf}(P)=p_{12}p_{34}-p_{13}p_{24}+p_{14}p_{23}=ab-\ell^{i+j}ne^2-\ell^{j-i}c(c+\ell^iT_0e)=\Delta,
-```
-
+$$\mathrm{Pf}(P)=p_{12}p_{34}-p_{13}p_{24}+p_{14}p_{23}=ab-\ell^{i+j}ne^2-\ell^{j-i}c(c+\ell^iT_0e)=\Delta,$$
 and $\det P=\mathrm{Pf}(P)^2$. $\square$
 
 **Remark 3.4.** The integrality of $(a,b,c,e)$ is not implied by the unit condition on $\Delta$. For $i=j=0$ and $H=\mathrm{diag}(\ell^{-1},\ell)$ we have $\Delta=1$ but $p_{12}=-\ell^{-1}\notin\mathbf Z_\ell$. Likewise the coordinate $c$ is recovered from the Gram entries as $p_{23}-\ell^iT_0p_{13}$, not as $p_{23}$, whenever $T_0\ne0$.
@@ -162,27 +116,15 @@ and $\det P=\mathrm{Pf}(P)^2$. $\square$
 ## 4. Local densities
 
 **4.1 Measures.** Let $dg_0$ and $dH$ be the additive Haar measures on $M_2(K)$ and on the hermitian $2\times2$ matrices $\mathrm{Herm}_2(K)$, normalized by $\mathrm{vol}(M_2(\mathcal O))=1$ and $\mathrm{vol}(\mathrm{Herm}_2(\mathcal O))=1$; on $\mathrm{Herm}_2$ the coordinates are the two diagonal entries in $\mathbf Q_\ell$ and the off-diagonal entry in $K$. Put
-
-```math
-dg=|N\det g|^{-2}\,dg_0,\qquad dY=|\det H|^{-2}\,dH.
-```
-
+$$dg=|N\det g|^{-2}\,dg_0,\qquad dY=|\det H|^{-2}\,dH.$$
 $dg$ is a Haar measure on $\mathrm{GL}_2(K)$. The map $H\mapsto g^*Hg$ multiplies $dH$ by $|N\det g|^2$: for diagonal $g=\mathrm{diag}(\lambda,\mu)$ the three coordinates are multiplied by $N\lambda$, $N\mu$ and $\bar\lambda\mu$; elementary unipotent matrices act by unipotent triangular maps; and the transposition of coordinates preserves $dH$. The split case is the same, componentwise. Since $\det(g^*Hg)=N(\det g)\det H$, the measure $dY$ is invariant. Let $\mu=dg/dY$ be the quotient measure on the unitary group $U(V)$ of a hermitian plane $V$, defined by the orbit map $g\mapsto g^*H_Vg$ from $\mathrm{GL}_2(K)$ onto the set of Gram matrices of $V$.
 
 The Gram matrix of $h$ in the basis $(gu,gv)$ is $g^{\mathrm T}H\bar g=(\bar g)^*H(\bar g)$. All lattices $R_iu\oplus R_jv$ and their automorphism groups are stable under the conjugation of $K$, so replacing $g$ by $\bar g$ does not change any of the volumes below.
 
 **4.2 The local mass.** For a hermitian plane $V$ over $K$, let $S_k(V)$ be the set of self-dual $R_k$-lattices in $V$ and
-
-```math
-F(V)=\sum_{L\in U(V)\backslash S_k(V)}\frac{1}{\mu(\mathrm{Stab}_{U(V)}L)}.
-```
-
+$$F(V)=\sum_{L\in U(V)\backslash S_k(V)}\frac{1}{\mu(\mathrm{Stab}_{U(V)}L)}.$$
 Fix a type $(i,j)$, the standard lattice $L_{ij}=R_ie_1\oplus R_je_2$ of $K^2$, its stabilizer $K_{ij}=\mathrm{Aut}(L_{ij})$ in $\mathrm{GL}_2(K)$ and the set $X_{ij}(V)$ of Gram matrices of $V$ for which $L_{ij}$ is self-dual (Lemma 3.3). The image of a coset $gK_{ij}$ under the orbit map is a subset of $X_{ij}(V)$, the images of different $U(V)$-orbits are disjoint, and every element of $X_{ij}(V)$ is attained. Two elements $gk,gk'$ have the same image if and only if $gk'k^{-1}g^{-1}\in U(V)\cap gK_{ij}g^{-1}=\mathrm{Stab}(gL_{ij})$. Integrating along the fibres therefore gives $\mathrm{vol}_{dY}(\text{image of }gK_{ij})=\mathrm{vol}_{dg}(K_{ij})/\mu(\mathrm{Stab}(gL_{ij}))$. Summing over orbits,
-
-```math
-F(V)=\sum_{0\le i\le j\le k}\frac{\mathrm{vol}_{dY}(X_{ij}(V))}{\mathrm{vol}_{dg}(K_{ij})}.\tag{4.1}
-```
-
+$$F(V)=\sum_{0\le i\le j\le k}\frac{\mathrm{vol}_{dY}(X_{ij}(V))}{\mathrm{vol}_{dg}(K_{ij})}.\tag{4.1}$$
 Each $X_{ij}(V)$ is compact and each image is open, so there are finitely many orbits.
 
 **4.3 Densities.** Let $(a,b,c,e)$ be distributed by Haar measure on $\mathbf Z_\ell^4$. Let $\rho_{ij}$ be the probability that $\Delta\in\mathbf Z_\ell^\times$, and let $\alpha_{ij}$ be the proportion, for the additive measure, of $\mathrm{End}(L_{ij})$ formed by elements with unit determinant. In the coordinates of Lemma 3.3, $dH=\ell^{2i+j}\,da\,db\,dc\,de$, and $|\det H|^{-2}=\ell^{-2(i+j)}$ on $X_{ij}$. By Lemma 3.2, $\mathrm{vol}_{dg}(K_{ij})=\alpha_{ij}\ell^{-i-3j}$.
@@ -208,21 +150,13 @@ In the inert case, $N(\mathcal O^\times)=\mathbf Z_\ell^\times$: the norm $\math
 **Lemma 4.2 (odd ramified and unramified signs).** For $\ell$ odd ramified, $\eta(u)=\left(\frac{u}{\ell}\right)$ for $u\in\mathbf Z_\ell^\times$. For $\ell$ inert, $\eta(u\ell^m)=(-1)^m$.
 
 **Lemma 4.3 (dyadic unit norm groups).** The ramified quadratic extensions of $\mathbf Q_2$ are $K=\mathbf Q_2(\omega)$, $\omega^2=-n$, for $n\in\{1,5,2,10,6,14\}$. Then $\mathcal O=\mathbf Z_2[\omega]$, $d=2$ for odd $n$ and $d=3$ for even $n$, and $N(\mathcal O^\times)$ is the set of units whose residue modulo 8 lies in
-
-```math
-\{1,5\}\ (n=1,5),\qquad\{1,3\}\ (n=2,10),\qquad\{1,7\}\ (n=6,14).
-```
-
+$$\{1,5\}\ (n=1,5),\qquad\{1,3\}\ (n=2,10),\qquad\{1,7\}\ (n=6,14).$$
 In particular $5$ is a norm when $d=2$ and a non-norm in both families with $d=3$; $3$ is a non-norm when $d=2$; and $N(\mathcal O^\times)=1+4\mathbf Z_2$ when $d=2$.
 
 *Proof.* An odd 2-adic integer is a square if and only if it is $1$ modulo $8$: if $y^2\equiv u\pmod{2^r}$ with $r\ge3$, then $(y+2^{r-1}y')^2\equiv y^2+2^ry'\pmod{2^{r+1}}$. Hence $\mathbf Q_2^\times/(\mathbf Q_2^\times)^2$ has the eight classes of $1,3,5,7,2,6,10,14$. The class of $5$ gives the unramified extension (the polynomial $X^2-X-1$ of discriminant 5 is irreducible modulo 2), and the classes of $-n$ for the six listed $n$ are the remaining six. For even $n$ the polynomial $X^2+n$ is Eisenstein; for odd $n$ the element $1+\omega$ is a root of the Eisenstein polynomial $X^2-2X+1+n$. So $\mathcal O=\mathbf Z_2[\omega]$ and $d=v_2(-4n)$. Now $N(x_0+y_0\omega)=x_0^2+ny_0^2$. For odd $n$ this is odd exactly when $x_0$, $y_0$ have different parity, and the values modulo 8 are $1+4n(y_0/2)^2$ or $x_0^2+n$, which lie in $\{1,5\}$; both occur, at $(1,0)$ and $(1,2)$. For even $n$ the norm is odd exactly when $x_0$ is odd, and it is $1$ or $1+n$ modulo $8$ according as $y_0$ is even or odd; both occur, at $(1,0)$ and $(1,1)$. Since $N(\mathcal O^\times)$ is a group containing $1+8\mathbf Z_2$, it is the full preimage of these residues. $\square$
 
 **Lemma 4.4 (conditional mean of the sign).** Fix the type $(i,j)$ and a non-split $\ell$, and let $(a,b,c,e)$ be Haar-distributed on $\mathbf Z_\ell^4$ conditioned on $\Delta\in\mathbf Z_\ell^\times$. The plane with Gram matrix $H$ has sign $\epsilon=\eta(-\det H)$, and
-
-```math
-\bar\epsilon_{ij}:=\mathbf E[\epsilon]=x^{j-i}\,\ell^{-d}\qquad(0^0=1).
-```
-
+$$\bar\epsilon_{ij}:=\mathbf E[\epsilon]=x^{j-i}\,\ell^{-d}\qquad(0^0=1).$$
 In the split case $\epsilon=1$ and the formula holds with $x=1$, $d=0$.
 
 *Proof.* We have $-\det H=-\ell^{-i-j}\Delta$. If $\ell$ is inert, $\eta$ is trivial on units and $\epsilon=(-1)^{i+j}=x^{j-i}$. Let $\ell$ be ramified.
@@ -239,68 +173,37 @@ If $i=j$, then $\ell^{-2i}=N(\ell^{-i})$ and $\epsilon=\eta(-\Delta)$ with $\Del
 The event $\{m\ge d,\ w\in\mathcal O^\times\}$ has probability $\ell^{-d}(1-\ell^{-1})$, and $\rho_{ii}=h_1$ in the ramified case, including $i=0$. Hence $\bar\epsilon_{ii}=\ell^{-d}$. $\square$
 
 **Proposition 4.5 (local factor).** Put $A=\ell^{d+2k}s_1(\ell^k)$ and $B=s_3(\ell^k)$, where $s_r(\ell^k)$ is computed with $x=\chi(\ell)$. Then
-
-```math
-F(V_\epsilon)=\frac{\ell^{-d}}{vz}\cdot\frac{A+\epsilon B}{2}.
-```
-
+$$F(V_\epsilon)=\frac{\ell^{-d}}{vz}\cdot\frac{A+\epsilon B}{2}.$$
 In the split case $A=B=\ell^{3k}$; for unramified $\ell$ and $k=0$, $A=B=1$, so $F(V_-)=0$ in both cases.
 
 *Proof.* By (4.1), Lemma 3.2 and Section 4.3,
-
-```math
-F(V_\epsilon)=\sum_{0\le i\le j\le k}\ell^{i+2j}\,\frac{\rho_{ij}}{\alpha_{ij}}\cdot\frac{1+\epsilon\bar\epsilon_{ij}}{2},
-```
-
+$$F(V_\epsilon)=\sum_{0\le i\le j\le k}\ell^{i+2j}\,\frac{\rho_{ij}}{\alpha_{ij}}\cdot\frac{1+\epsilon\bar\epsilon_{ij}}{2},$$
 because $\mathrm{vol}_{dY}(X_{ij}(V_\epsilon))=\ell^{2i+j}\ell^{-2(i+j)}\rho_{ij}(1+\epsilon\bar\epsilon_{ij})/2$. Section 5 evaluates the sum. $\square$
 
 We normalize by $L_\ell=(1-x\ell^{-1})^{-1}=z^{-1}$ and set
-
-```math
-\lambda'_\epsilon(\ell)=\frac{A+\epsilon B}{2},\qquad \frac{F(V_\epsilon)}{L_\ell}=(1-\ell^{-2})^{-1}\,\ell^{-d}\,\lambda'_\epsilon(\ell).\tag{4.2}
-```
-
+$$\lambda'_\epsilon(\ell)=\frac{A+\epsilon B}{2},\qquad \frac{F(V_\epsilon)}{L_\ell}=(1-\ell^{-2})^{-1}\,\ell^{-d}\,\lambda'_\epsilon(\ell).\tag{4.2}$$
 At every $\ell\nmid D_0f$ we have $\lambda'_+=1$ and $\lambda'_-=0$. For $k\ge1$ the computation sums the local masses over all types $0\le i\le j\le k$. The signed part of this sum gives $s_3(\ell^k)$, including at ramified dyadic places.
 
 ## 5. Column sums: proof of Proposition 4.5
 
 Put $W_{ij}=vz\,\ell^{i+2j}\rho_{ij}/\alpha_{ij}$. Lemma 4.1 gives
-
-```math
-W_{00}=1,\qquad W_{0j}=v\ell^{2j}\ (j>0),\qquad W_{ij}=vz\,\ell^{i+2j}\ (0<i<j),\qquad W_{jj}=z\ell^{3j}\ (j>0),
-```
-
+$$W_{00}=1,\qquad W_{0j}=v\ell^{2j}\ (j>0),\qquad W_{ij}=vz\,\ell^{i+2j}\ (0<i<j),\qquad W_{jj}=z\ell^{3j}\ (j>0),$$
 and $F(V_\epsilon)=\frac{\ell^{-d}}{vz}\cdot\frac{\ell^d\sum W_{ij}+\epsilon\sum W_{ij}x^{j-i}}{2}$, the sums running over $0\le i\le j\le k$. It remains to show
-
-```math
-\sum_{0\le i\le j\le k}W_{ij}=\ell^{2k}s_1(\ell^k),\qquad\sum_{0\le i\le j\le k}W_{ij}\,x^{j-i}=s_3(\ell^k).
-```
+$$\sum_{0\le i\le j\le k}W_{ij}=\ell^{2k}s_1(\ell^k),\qquad\sum_{0\le i\le j\le k}W_{ij}\,x^{j-i}=s_3(\ell^k).$$
 
 From the definition, $1+z\sum_{i=1}^m\ell^i=s_1(\ell^m)$, hence $s_1(\ell^j)=s_1(\ell^{j-1})+z\ell^j$. For $j\ge1$ the $j$-th column sum is
-
-```math
-\sum_{i=0}^jW_{ij}=\ell^{2j}\Bigl(v\bigl(1+z\sum_{i=1}^{j-1}\ell^i\bigr)+z\ell^j\Bigr)=\ell^{2j}\bigl(v\,s_1(\ell^{j-1})+z\ell^j\bigr)=\ell^{2j}s_1(\ell^j)-\ell^{2j-2}s_1(\ell^{j-1}),
-```
-
+$$\sum_{i=0}^jW_{ij}=\ell^{2j}\Bigl(v\bigl(1+z\sum_{i=1}^{j-1}\ell^i\bigr)+z\ell^j\Bigr)=\ell^{2j}\bigl(v\,s_1(\ell^{j-1})+z\ell^j\bigr)=\ell^{2j}s_1(\ell^j)-\ell^{2j-2}s_1(\ell^{j-1}),$$
 and the sum over $j$ telescopes to $\ell^{2k}s_1(\ell^k)$, starting from $W_{00}=1=s_1(1)$.
 
 For the weighted sum use $z\ell^i=\ell^i-x\ell^{i-1}$. For $j\ge1$,
-
-```math
-vz\sum_{i=1}^{j-1}\ell^ix^{j-i}=v\sum_{i=1}^{j-1}\bigl(\ell^ix^{j-i}-\ell^{i-1}x^{j-i+1}\bigr)=v\bigl(\ell^{j-1}x-x^j\bigr),
-```
-
+$$vz\sum_{i=1}^{j-1}\ell^ix^{j-i}=v\sum_{i=1}^{j-1}\bigl(\ell^ix^{j-i}-\ell^{i-1}x^{j-i+1}\bigr)=v\bigl(\ell^{j-1}x-x^j\bigr),$$
 so the weighted $j$-th column sum is
-
-```math
-\ell^{2j}\bigl(vx^j+v(\ell^{j-1}x-x^j)+z\ell^j\bigr)=\ell^{2j}\bigl(vx\ell^{j-1}+z\ell^j\bigr)=\ell^{3j}-x\ell^{3j-3}=s_3(\ell^j)-s_3(\ell^{j-1}).
-```
-
+$$\ell^{2j}\bigl(vx^j+v(\ell^{j-1}x-x^j)+z\ell^j\bigr)=\ell^{2j}\bigl(vx\ell^{j-1}+z\ell^j\bigr)=\ell^{3j}-x\ell^{3j-3}=s_3(\ell^j)-s_3(\ell^{j-1}).$$
 Telescoping from $W_{00}=1=s_3(1)$ gives $s_3(\ell^k)$. Multiplying the first sum by $\ell^d$ gives $A$. $\square$
 
 ## 6. The dyadic anisotropic plane
 
-This section gives an independent description of the dyadic factor $F(V_-)$ at $k=0$. It is not used in the proof of Theorem 1.2; it isolates two points where care is needed: the normalization of the diagonal entry (Lemma 6.1), and the fact that the prime ideal of the quaternion order is self-dual only for $d=3$ (Proposition 6.3).
+This section gives a separate description of the dyadic factor $F(V_-)$ at $k=0$. It is not used in the proof of Theorem 1.2; it isolates two points where care is needed: the normalization of the diagonal entry (Lemma 6.1), and the fact that the prime ideal of the quaternion order is self-dual only for $d=3$ (Proposition 6.3).
 
 Let $K=\mathbf Q_2(\omega)$, $\omega^2=-n$, be one of the six fields of Lemma 4.3, and $\varpi$ a uniformizer ($\varpi=\omega$ for even $n$, $\varpi=1+\omega$ for odd $n$), so that $v_2(N\varpi)=1$ and $v_2(N(y))=v_K(y)$. Let $V^-$ be the anisotropic hermitian plane.
 
@@ -311,21 +214,14 @@ Let $K=\mathbf Q_2(\omega)$, $\omega^2=-n$, be one of the six fields of Lemma 4.
 For example, at $n=1$ the plane $\mathrm{diag}(1,4)$ is isometric to $V^-$ ($-4$ is a non-norm), but its standard lattice is not self-dual; the normalization must be made before the standard lattice is used.
 
 From now on $V^-=(K^2,\mathrm{diag}(1,c))$ with $c$ as in Lemma 6.1. Put $\mathrm q(y)=h(y,y)=N(y_1)+cN(y_2)$ and
-
-```math
-\Lambda=\{y\in V^-:\mathrm q(y)\in\mathbf Z_2\},\qquad P=\{y:\mathrm q(y)\in2\mathbf Z_2\}.
-```
+$$\Lambda=\{y\in V^-:\mathrm q(y)\in\mathbf Z_2\},\qquad P=\{y:\mathrm q(y)\in2\mathbf Z_2\}.$$
 
 **Lemma 6.2.** $\mathcal O^2\subset\Lambda\subset\frac12\mathcal O^2$.
 
 *Proof.* The first inclusion is clear. Let $y\in\Lambda$ and $m=\min(v_K(y_1),v_K(y_2))$. If $v_K(y_1)\ne v_K(y_2)$, then $v_2(\mathrm q(y))=m$, since $c$ is a unit. If they are equal, $\mathrm q(y)=N(y_2)(N(y_1/y_2)+c)$, and $v_2(N(y_1/y_2)+c)\ge3$ would make $-c$ congruent modulo 8 to a unit norm, hence a norm by Lemma 4.3. So $v_2(\mathrm q(y))\le m+2$ in all cases, and $\mathrm q(y)\in\mathbf Z_2$ forces $m\ge-2$, that is, $y\in\varpi^{-2}\mathcal O^2=\frac12\mathcal O^2$. $\square$
 
 **Proposition 6.3 (the quaternion order).** Let $B'=K\oplus Kj$ with $j^2=-c$ and $jz=\bar zj$, and identify $V^-$ with $B'$ by $(y_1,y_2)\mapsto y_1+y_2j$. Then $\mathrm q$ is the reduced norm, $h(y,y')=\mathrm{pr}_K(y\bar y')$, $B'$ is a division algebra, $\nu=v_2\circ\mathrm q$ is a valuation, $\Lambda$ is the maximal order and $P=\varpi\Lambda=\Lambda\varpi$ its maximal ideal, with $P^r=\{\nu\ge r\}$, $P^2=2\Lambda$ and $\Lambda/P\cong\mathbf F_4$. For the form $E_h$,
-
-```math
-\Lambda^\#=P^{\,d-1}\quad\text{and}\quad(P^r)^\#=P^{\,d-1-r}\quad(r\in\mathbf Z).
-```
-
+$$\Lambda^\#=P^{\,d-1}\quad\text{and}\quad(P^r)^\#=P^{\,d-1-r}\quad(r\in\mathbf Z).$$
 Hence for $d=2$: $\Lambda^\#=P$ and $P^\#=\Lambda\ne P$; for $d=3$: $\Lambda^\#=2\Lambda$ and $P^\#=P$.
 
 *Proof.* With $\bar y=\bar y_1-y_2j$ one computes $y\bar y'=y_1\bar y_1'+cy_2\bar y_2'+(y_2y_1'-y_1y_2')j$, which gives the formula for $h$, and $\mathrm q(y)=y\bar y$ is multiplicative. Since $\mathrm q$ is anisotropic, $B'$ is a division algebra. If $\nu(y)\ge\nu(y')$ and $y'\ne0$, then $z=y y'^{-1}$ has $\mathrm q(z)\in\mathbf Z_2$; $z$ lies in the commutative field $\mathbf Q_2(z)$ of degree at most 2, in which it has integral norm and is therefore integral, so $\mathrm{trd}(z)\in\mathbf Z_2$ and $\mathrm q(1+z)=1+\mathrm{trd}(z)+\mathrm q(z)\in\mathbf Z_2$. Thus $\nu(y+y')\ge\nu(y')$, and $\nu$ is a valuation. $\Lambda$ is a ring, it is bounded because $\mathrm q$ does not vanish on the compact set of primitive vectors of $\mathcal O^2$, and it contains every integral element, so it is the maximal order. Since $\nu(\varpi)=1$ and $\nu(2)=2$, we get $P^r=\varpi^r\Lambda=\{\nu\ge r\}$ and $P^2=2\Lambda$; then $[\Lambda:P]^2=[\Lambda:2\Lambda]=16$, and the residue ring is a division ring of order 4, hence $\mathbf F_4$.
@@ -347,35 +243,18 @@ If $d=3$, $\Lambda$ is free of rank 2 over the discrete valuation ring $\mathcal
 **7.1 The mass of one hermitian plane.** Let $V$ be a positive definite hermitian $K$-plane and $U=U(V)$. Fix a rational Gram matrix $H_*$ of $V$ and use the global basis $1,\omega$ of $\mathcal O$ at every place. The differential forms underlying the measures of Section 4.1, $(N\det g)^{-2}dg_0$ on $\mathrm{GL}_2$ and $(\det H)^{-2}dH$ on $\mathrm{Herm}_2$, are invariant top-degree forms defined over $\mathbf Q$. In characteristic 0 the orbit map $g\mapsto g^*H_*g$ is a submersion: the tangent map $X\mapsto X^*H_*+H_*X$ is onto, since $X=H_*^{-1}Z/2$ is a preimage of $Z$. The quotient of the two forms along the fibres is therefore an invariant top-degree form on $U$ defined over $\mathbf Q$, and at each finite place it induces the measure $\mu$ of Section 4.1. A change of $H_*$ multiplies this form by a rational constant, which disappears by the product formula.
 
 By (Q3), the Tamagawa measure is $d\tau=L(1,\chi)^{-1}\,d\mu_\infty\prod_\ell L_\ell\,d\mu_\ell$ and $\mathrm{vol}_\tau(U(\mathbf Q)\backslash U(\mathbf A))=2$. At almost all $\ell$ one has $k=d=0$, $H_*$ is integral and unimodular, and the standard lattice is self-dual. Conversely, a family of local self-dual lattices that is standard at almost all places is the localization of a unique global lattice, namely the intersection of the local lattices, by the Chinese remainder theorem applied between $m\mathcal O^2$ and $m^{-1}\mathcal O^2$ for a suitable integer $m$. Stability and self-duality are local conditions. The isometry classes of self-dual $R_f$-lattices in $V$ therefore correspond to the double cosets $U(\mathbf Q)\backslash U(\mathbf A_f)/\prod_\ell K_\ell$ over all families of local orbits, where $K_\ell$ is the stabilizer of the local lattice. Each representative has a finite automorphism group, $U(\mathbf R)$ is compact, and summing over all families gives
-
-```math
-\mathrm{Mass}_f(V):=\sum_{[L]}\frac{1}{|U(L)|}=\frac{2L(1,\chi)}{\mu_\infty(U(\mathbf R))}\prod_\ell\frac{F(V_\ell)}{L_\ell}.\tag{7.1}
-```
+$$\mathrm{Mass}_f(V):=\sum_{[L]}\frac{1}{|U(L)|}=\frac{2L(1,\chi)}{\mu_\infty(U(\mathbf R))}\prod_\ell\frac{F(V_\ell)}{L_\ell}.\tag{7.1}$$
 
 **7.2 The archimedean volume.** Transport by $g\mapsto rg$ with $H_*=r^*r$ preserves $dg$, so we may compute at $H_*=I$. In the coordinates of the basis $1,\omega$ the additive measure on $\mathbf C$ is $b_0=2/\sqrt{|D_0|}$ times Lebesgue measure. Integrate $\varphi(H)=e^{-\mathrm{tr}H}(\det H)^2$ in two ways. On $\mathrm{GL}_2(\mathbf C)$, with $dg=|\det g|^{-4}dg_0$, we get $\int e^{-\mathrm{tr}(g^*g)}dg_0=(b_0\pi)^4$. On the positive cone, with $dY=(\det H)^{-2}dH$, we get $\int_{a,b>0}e^{-a-b}\,b_0\pi ab\,da\,db=b_0\pi$, since the admissible off-diagonal entries form a disc of area $\pi ab$. Hence
-
-```math
-\mu_\infty(U(\mathbf R))=b_0^3\pi^3=8\pi^3|D_0|^{-3/2}.
-```
+$$\mu_\infty(U(\mathbf R))=b_0^3\pi^3=8\pi^3|D_0|^{-3/2}.$$
 
 **7.3 The constant.** By (4.2), $\prod_\ell F(V_\ell)/L_\ell=\zeta(2)\,|D_0|^{-1}\prod_\ell\lambda'_{\epsilon_\ell}(\ell)$, because $\prod_\ell\ell^{-d_\ell}=|D_0|^{-1}$. With (Q4),
-
-```math
-\frac{2L(1,\chi)\,\zeta(2)}{|D_0|\,\mu_\infty(U(\mathbf R))}=\frac{2\cdot\pi H_0|D_0|^{-1/2}\cdot\pi^2/6}{|D_0|\cdot8\pi^3|D_0|^{-3/2}}=\frac{H_0}{24},
-```
-
+$$\frac{2L(1,\chi)\,\zeta(2)}{|D_0|\,\mu_\infty(U(\mathbf R))}=\frac{2\cdot\pi H_0|D_0|^{-1/2}\cdot\pi^2/6}{|D_0|\cdot8\pi^3|D_0|^{-3/2}}=\frac{H_0}{24},$$
 so that
-
-```math
-\mathrm{Mass}_f(V)=\frac{H_0}{24}\prod_\ell\lambda'_{\epsilon_\ell(V)}(\ell).
-```
+$$\mathrm{Mass}_f(V)=\frac{H_0}{24}\prod_\ell\lambda'_{\epsilon_\ell(V)}(\ell).$$
 
 **7.4 The sum over planes.** By (Q2), a positive definite hermitian $K$-plane is determined by its local signs $\epsilon_\ell$. Since $\prod_v\eta_v(-1)=1$, the product formula for $\det V$ is equivalent to $\prod_v\epsilon_v=1$. At the real place $\det V>0$, so $-\det V$ is not a norm from $\mathbf C$ and $\epsilon_\infty=-1$. Hence the positive definite planes correspond bijectively to the sign vectors $(\epsilon_\ell)$ with $\epsilon_\ell=+1$ for almost all $\ell$, $\epsilon_\ell=+1$ at split $\ell$, and $\prod_\ell\epsilon_\ell=-1$. By Corollary 2.2, $T=\sum_V\mathrm{Mass}_f(V)$. Only the primes $\ell\mid D_0f$ matter, since elsewhere $\lambda'_-=0$ and $\lambda'_+=1$; at split primes dividing $f$ also $\lambda'_-=0$. Therefore
-
-```math
-\begin{aligned}\sum_{\prod\epsilon_\ell=-1}\ \prod_{\ell\mid D_0f}\lambda'_{\epsilon_\ell}(\ell)&=\frac12\Bigl(\prod_\ell(\lambda'_++\lambda'_-)-\prod_\ell(\lambda'_+-\lambda'_-)\Bigr)\\&=\frac12\Bigl(\prod_\ell A_\ell-\prod_\ell B_\ell\Bigr)=\frac12\bigl(|D_0|f^2s_1(f)-s_3(f)\bigr),\end{aligned}
-```
-
+$$\begin{aligned}\sum_{\prod\epsilon_\ell=-1}\ \prod_{\ell\mid D_0f}\lambda'_{\epsilon_\ell}(\ell)&=\frac12\Bigl(\prod_\ell(\lambda'_++\lambda'_-)-\prod_\ell(\lambda'_+-\lambda'_-)\Bigr)\\&=\frac12\Bigl(\prod_\ell A_\ell-\prod_\ell B_\ell\Bigr)=\frac12\bigl(|D_0|f^2s_1(f)-s_3(f)\bigr),\end{aligned}$$
 and $T=\frac{H_0}{48}(|D|s_1(f)-s_3(f))$. $\square$
 
 Thus the local signed terms from Proposition 4.5 at the non-maximal places $k\ge1$ combine to give $s_3(f)$ in the global formula.
@@ -383,30 +262,23 @@ Thus the local signed terms from Proposition 4.5 at the non-maximal places $k\ge
 ## 8. Products of elliptic curves and Jacobians: proof of the formula for J
 
 **8.1 Elliptic curves (Proposition 1.4).** By the rank-1 case of Section 2, elliptic curves over $\mathbf F_q$ with trace $t$ correspond to $R_f$-lattices $L\subset K$ up to multiplication by $K^\times$. The proof of Lemma 3.1 in rank 1 shows that every such lattice is locally principal over its multiplier ring $R_g$, $g\mid f$. Hence the classes are $\bigsqcup_{g\mid f}\mathrm{Pic}(R_g)$, with automorphism groups $R_g^\times$; every automorphism preserves the canonical principal polarization. The ideal classes of $R_g$ form $K^\times\backslash\mathbf A_{K,f}^\times/\widehat R_g^\times$, and comparing with $\mathcal O$ gives the classical formula
-
-```math
-\frac{h(R_g)}{|R_g^\times|}=\frac{h}{w}\prod_{\ell^i\parallel g}\ell^i\bigl(1-\chi(\ell)\ell^{-1}\bigr),
-```
-
+$$\frac{h(R_g)}{|R_g^\times|}=\frac{h}{w}\prod_{\ell^i\parallel g}\ell^i\bigl(1-\chi(\ell)\ell^{-1}\bigr),$$
 because the local index $[\mathcal O_\ell^\times:R_{g,\ell}^\times]$ is $\ell^i(1-\chi(\ell)\ell^{-1})$ (Lemma 4.1 in rank 1) [Cox89, Theorem 7.24]. Summing over $g\mid f$ gives $\frac hw\prod_\ell\bigl(1+(1-x\ell^{-1})\sum_{i=1}^k\ell^i\bigr)=\frac hw s_1(f)=\frac{H_0}{2}s_1(f)$.
 
 For comparison, in dimension one the stratum count in [How22, Corollary 1.2] is $h(R_g)$. In the proof of [How22, Theorem 6.1, p. 696], Howe's $F$ is our $f$ and his divisor $f$ is our $g$. For $D_0\notin\{-3,-4\}$, summing his published equation (6.1) gives the unweighted product $\sum_{g\mid f}h(R_g)=h(D_0)s_1(f)$. Each unit group then has order 2, so $M_E$ is half this sum. For $D_0=-3$ and $-4$, the orders of the unit groups at $g=1$ are 6 and 4 respectively, while for $g>1$ they are 2. Dividing each stratum by its own unit group order gives the formula above in both exceptional cases.
 
 **8.2 Decomposable surfaces.** By (Q5), a principally polarized abelian surface over $\mathbf F_q$ is a Jacobian, a product $E_1\times E_2$ with the product polarization, or the restriction of scalars of an elliptic curve over $\mathbf F_{q^2}$ with Frobenius exchanging the two geometric factors. In the last case the matrix of Frobenius on a Tate module is block-antidiagonal, so its trace is $0$; in our class the trace is $2t\neq0$. In a product, the elliptic curves $F\subset A$ with $F\cdot\Theta=1$ are exactly $E_1\times0$ and $0\times E_2$. Indeed, $F\cdot\Theta$ is the sum of the degrees of the two projections of $F$, so one projection is constant and the other has degree 1. Hence $\mathrm{Aut}(A,\Theta)$ permutes the two factors. Each factor is defined over $\mathbf F_q$ and has Weil polynomial $X^2-tX+q$, which is irreducible. Write $\lambda_i$ for the canonical polarizations and take all automorphisms over $\mathbf F_q$. The group $\mathrm{Aut}_{\mathbf F_q}(E_1\times E_2,\lambda_1\times\lambda_2)$ is $\mathrm{Aut}(E_1)\times\mathrm{Aut}(E_2)$ if $E_1\not\cong E_2$. For $E_1=E_2=E$ it is $(\mathrm{Aut}E)^2\rtimes C_2$, with $C_2$ interchanging the factors. Summing over unordered pairs gives
-
-```math
-\sum_{\{E_1,E_2\}}\frac{1}{|\mathrm{Aut}_{\mathbf F_q}(E_1\times E_2,\lambda_1\times\lambda_2)|}=\frac12\Bigl(\frac{H_0s_1(f)}{2}\Bigr)^2=\frac{H_0^2s_1(f)^2}{8}.
-```
+$$\sum_{\{E_1,E_2\}}\frac{1}{|\mathrm{Aut}_{\mathbf F_q}(E_1\times E_2,\lambda_1\times\lambda_2)|}=\frac12\Bigl(\frac{H_0s_1(f)}{2}\Bigr)^2=\frac{H_0^2s_1(f)^2}{8}.$$
 
 **8.3 Jacobians.** For a smooth genus-2 curve the hyperelliptic involution induces $-1$ on the Jacobian. Hence $\mathrm{Aut}(C)\to\mathrm{Aut}(\mathrm{Jac}\,C,\theta)$ is an isomorphism, and the remaining principally polarized surfaces are Jacobians of curves over $\mathbf F_q$, one curve for each surface [How95, Section 13]. Subtracting 8.2 from Theorem 1.2 for $T$ gives the formula for $J$. $\square$
 
 ## 9. Finite verification
 
-The script `verify.py` uses only the Python standard library, integers and pairs of integers. A pass ends with the line `FloatOps=0 BAD=0 EXIT=0`. With `--force-fail` it runs 24 planted faults; each must be rejected, and the run then ends with `EXIT=1`. The script ignores Git metadata and checks the SHA-256 of each non-Git file listed in `SHA256SUMS.txt`. The checks are listed below; the counts refer to the present version (39,882 checks in total).
+The script `verify.py` uses only the Python standard library, integers and pairs of integers. A pass ends with the line `FloatOps=0 BAD=0 EXIT=0`. With `--force-fail` it runs 24 planted faults; each must be rejected, and the run then ends with `EXIT=1`. The script checks the SHA-256 of each file listed in `SHA256SUMS.txt`. The checks are listed below; the counts refer to the present version (39,880 checks in total).
 
 | group | content | checks |
 |---|---|---|
-| meta | file list and SHA-256 sums, line endings, table headers, the identifier set S01-S21, canonical order of the local table, input ranges ($p\nmid t$, $t^2<4q$, fundamental $D_0$, $D_0f^2=t^2-4q$) | 275 |
+| meta | file list and SHA-256 sums, line endings, table headers, the identifier set S01-S21, canonical order of the local table, input ranges ($p\nmid t$, $t^2<4q$, fundamental $D_0$, $D_0f^2=t^2-4q$) | 273 |
 | closed | Theorem 1.2 at the 21 fixed samples, by cross-multiplication | 42 |
 | local | Proposition 4.5: type-by-type sums against $(A\pm B)/2$ for $\ell\le13$, $k\le6$ and all splitting types (266 parameter cells), and the 156 rows of the local table | 644 |
 | lemma | residue counts for Lemmas 4.1-4.4 in 16 local models ($\ell=2,3,5$), dyadic counts modulo 8 | 302 |
@@ -417,7 +289,7 @@ The script `verify.py` uses only the Python standard library, integers and pairs
 
 **The census.** For $q$ odd every genus-2 curve is $y^2=F(x,z)$ with $F$ a squarefree binary sextic form, and $\sum_C1/|\mathrm{Aut}\,C|=|\mathcal S|/|\mathrm{GL}_2(\mathbf F_q)|$ for any $\mathrm{GL}_2(\mathbf F_q)\times\mathbf F_q^\times$-stable set $\mathcal S$ of such forms, because the subgroup $\{(\lambda I,\lambda^3)\}$ acts trivially. The script counts the forms with $F(1,0)\neq0$ and uses the identity $|\mathcal S|=(q+1)\sum_{F\in\mathcal S,\,F(1,0)\ne0}(q+1-r(F))^{-1}$, where $r(F)$ is the number of rational roots. The identity follows by counting pairs $(F,P)$ with $P\in\mathbf P^1(\mathbf F_q)$ and $F(P)\ne0$. In an ordinary class $r(F)\le q$, since $r(F)=q+1$ forces trace $0$. Forms are further reduced to monic ones with vanishing $x^5$-coefficient when $p\nmid6$, using translations and scalars; the quadratic twist is counted directly. The total number of squarefree monic sextics, $q^6-q^5$, is also checked. Elliptic curves are counted as $\#\{(a_2,a_4,a_6)\}/(q(q-1))$. The point counts over $\mathbf F_q$ and $\mathbf F_{q^2}$ determine the Weil polynomial. The results are in Appendix B; all 22 classes agree with Theorem 1.2 and Proposition 1.4, including $f=2$ ($D=-16$ at $q=5$, $D=-12$ at $q=7$) and $f=3$ ($D=-27$ at $q=7$). The curve counts give $M_E$ and $J$ directly. The script reconstructs $T=J+M_E^2/2$ using Section 8.2.
 
-**Range of the checks.** Independent pure-integer verification reproduces the closed formulas at all listed parameters and the finite local lemmas at all listed residue rings. The 22 classes test the combined effect of the global constant $H_0/24$ and the signs of Section 7.4. Theorem 1.2 is proved for all parameters in Sections 2 to 8 from the inputs (Q1)-(Q6).
+**Range of the checks.** Exact integer verification reproduces the closed formulas at all listed parameters and the finite local lemmas at all listed residue rings. The 22 classes test the combined effect of the global constant $H_0/24$ and the signs of Section 7.4. Theorem 1.2 is proved for all parameters in Sections 2 to 8 from the inputs (Q1)-(Q6).
 
 ## 10. Prior work and attribution
 
@@ -427,11 +299,7 @@ The script `verify.py` uses only the Python standard library, integers and pairs
 - For $f=1$, the genus masses and partial masses of unimodular hermitian lattices over the maximal order, including the dyadic odd and even genera, are in [JZ, Proposition 2.1, Corollary 2.2, Theorems 2.3 and 4.1, (4)-(6), Proposition 4.2], which rests on [GY00]. Combined with the correspondence of [KNRR22] and the local signs of Section 4.4, these results give Corollary 1.3 for $T$. In [JZ, v2, (5)] the norm-residue symbol subscript in the row for odd primes is printed as 2. Here each place $\ell$ is computed directly in Lemma 4.4, and the odd ramified unimodular factor $1+\epsilon/\ell$ follows from the orthogonal group orders in [GY00, (6.3.9), (7.3)].
 
   To see the sum explicitly, let $r$ count the ramified finite primes and put $d_\ell=v_\ell(D_0)$. The full genus mass in the proof of [JZ, Proposition 4.2] has common factor $2^{1-r}|D_0|H_0/48$ in rank two. At ramified 2 the odd genus contributes $3/4$. For $d_2=2$ the even contribution is $1/2$ for positive sign and zero otherwise. For $d_2=3$ it is $(1+\epsilon_2/2)/4$. Thus the combined local factor at every ramified prime is $1+\epsilon_\ell/\ell^{d_\ell}$. By Section 7.4 the sign sum is
-
-```math
-\sum_{\prod\epsilon_\ell=-1}\prod_{\ell\mid D_0}(1+\epsilon_\ell/\ell^{d_\ell})=2^{r-1}(1-|D_0|^{-1}).
-```
-
+  $$\sum_{\prod\epsilon_\ell=-1}\prod_{\ell\mid D_0}(1+\epsilon_\ell/\ell^{d_\ell})=2^{r-1}(1-|D_0|^{-1}).$$
   This gives $T$ in Corollary 1.3. Subtracting $H_0^2/8$ gives $J$.
 - The local densities of Gan and Yu [GY00] concern lattices that are locally free over maximal orders; their list of dyadic cases (9.3) does not contain the ramified quadratic extensions, which are treated by Cho [Cho16, Theorem 5.2; Cho18]. The Tamagawa number $\tau=2$ is [GY00, (10.9)].
 - Narbonne's thesis [Nar22, Section 1.2, pp. 56-63] gives the masses $1/8+1/8$ and $1/4+1/12$ of the two genera at $D=-15$ and the genus masses at $D=-56$; their sums agree with Corollary 1.3 ($T=7/12$ at $(q,t)=(4,1)$ and $T=55/12$ at $(23,6)$).
@@ -441,7 +309,7 @@ The script `verify.py` uses only the Python standard library, integers and pairs
 - Class numbers of binary quaternion hermitian forms, which enter on the supersingular side, are the subject of Hashimoto and Ibukiyama [HI80, HI82], as cited in [IKO86].
 - Over algebraically closed fields, Hayashida [Hay68] counted principal polarizations and genus-2 curves on $E\times E$ for $E$ with complex multiplication by a maximal order, and Kani [Kan26, Theorems 7 and 46] gives the number of genus-2 curves on a product surface $E\times E'$ with complex multiplication by arbitrary orders, in a compact form when the discriminant of the degree form is odd (Theorem 7). These count curves on one geometric surface without automorphism weights; Theorem 1.2 sums over all $\mathbf F_q$-isomorphism classes in an isogeny class with weights $1/|\mathrm{Aut}|$. Howe, Nart and Ritzenthaler [HNR09, Theorem 2.3] show that the class contains a Jacobian if and only if $t^2-4q\notin\{-3,-4,-7\}$. Since every curve has positive weight, their existence theorem already determines the three cases $J=0$.
 
-**10.2 Preprints of 2026.** Three preprints of 2026, in the versions available on 2026-12-26, treat neighbouring questions.
+**10.2 Preprints of 2026.** Three preprints of 2026 treat neighbouring questions.
 
 - He, Li, Shi, Yang and Zhu [HLSYZ26] extend the functional equation of the local density polynomials $\mathrm{Den}(M,L,X)$ from self-dual to vertex lattices, in the orthogonal and in the hermitian case. They work with lattices over the maximal order $\mathcal O_E$ of $E$ split, inert or ramified, and the main theorem is stated for odd residue characteristic [HLSYZ26, Theorem 1.3.1]. Their densities are representation densities of $\mathcal O_E$-lattices. Section 4 of this paper treats lattices over the non-maximal orders $R_k=\mathbf Z_\ell+\ell^k\mathcal O$ through the sum over the types $(i,j)$, for every $\ell$ including $\ell=2$. For a self-dual $\mathcal O_E$-lattice their normalizing factor $\mathrm{Den}(M_0,M_0,X)$ is a classical self-representation density, the kind of quantity behind the case $k=0$ of Proposition 4.5.
 - Lin, Xue and Yu [LXY26] study polarized superspecial abelian varieties over $\mathbf F_p$ with $\pi^2=-p$ and $\ker\lambda=\ker\pi$ through $\sqrt{-p}$-modular hermitian lattices over $\mathbf Z[\sqrt{-p}]$, which is a non-maximal (Bass) order when $p\equiv3\pmod4$. Building on lattice descriptions of Jordan et al. and of Ibukiyama, Karemaker and Yu, they determine when the set is non-empty and classify its genera. Their classes are supersingular ($t=0$) and their polarizations are not principal, whereas Theorem 1.2 concerns ordinary classes ($p\nmid t$) and principal polarizations. The common method is the use of hermitian lattices over a non-maximal imaginary quadratic order.
