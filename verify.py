@@ -44,7 +44,6 @@ FILES = (
     "MANUSCRIPT.pdf",
     "MANUSCRIPT.tex",
     "README.md",
-    "SUMMARY_KO.md",
     "data/curve_census.tsv",
     "data/local_factors.tsv",
     "data/samples.tsv",
