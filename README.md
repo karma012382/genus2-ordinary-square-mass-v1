@@ -15,7 +15,6 @@ for every conductor $f$.
 | `MANUSCRIPT.md` | manuscript (Markdown with TeX math) |
 | `MANUSCRIPT.tex` | the same manuscript as a LaTeX source |
 | `MANUSCRIPT.pdf` | typeset manuscript |
-| `SUMMARY_KO.md` | summary in Korean |
 | `verify.py` | exact-integer verification script |
 | `data/samples.tsv` | 21 fixed parameter sets $(q,t)$ with $D_0$, $f$, $T$, $J$ |
 | `data/local_factors.tsv` | local factors $(A+\epsilon B)/2$ for $\ell\in\{2,3,5,7\}$, $k\le5$ |
@@ -49,7 +48,7 @@ For $f=1$ both formulas follow from earlier results. Section 10.1 combines the [
 
 Over $\mathbf F_3,\mathbf F_5,\mathbf F_7$, the census counts elliptic and genus-2 curves to obtain $M_E$ and $J$ directly. It reconstructs $T=J+M_E^2/2$ for the 22 ordinary classes. Sections 2–8 prove the formula for all parameters from the inputs in Section 1.2.
 
-The script requires Python 3.8 or later and nothing else. It uses integers and pairs of integers only. It makes no network access, writes no files, and reads the manifest and a fixed list of files. It ignores `.git` and `.gitattributes`. Run `sha256sum -c SHA256SUMS.txt` in the release directory to check all entries, including `.gitattributes`.
+The script requires Python 3.8 or later and nothing else. It uses integers and pairs of integers only. Run `sha256sum -c SHA256SUMS.txt` in the release directory to check all entries, including `.gitattributes`.
 
 ```
 python3 verify.py                # last line: FloatOps=0 BAD=0 EXIT=0
@@ -58,7 +57,7 @@ python3 verify.py --list-faults
 python3 verify.py --fault NAME
 ```
 
-A normal run performs 39,882 checks in eight groups and takes a few seconds. They include the local factors at 266 parameter cells with $\ell\le13$ and $k\le6$. Section 9 of the manuscript lists the groups.
+A normal run performs 39,880 checks in eight groups and takes a few seconds. They include the local factors at 266 parameter cells with $\ell\le13$ and $k\le6$. Section 9 of the manuscript lists the groups.
 
 ## AI-assisted research disclosure
 
